@@ -24,7 +24,6 @@ const rules=page(`<div class="cap">Как играть</div><h2>Правила</
 
 const day0=page(`<div class="cap">День 0 · старт</div><h2>${T.day0.t}</h2>
 <ol class="st">${T.day0.d.map(x=>`<li>${x}</li>`).join('')}</ol><p class="why">${T.day0.w}</p>
-<table class="mt"><tr><th>Замер</th><th>День 0</th></tr>${T.metrics.map(m=>`<tr><td>${m}</td><td></td></tr>`).join('')}</table>
 <h3>Как я живу сейчас</h3><div class="ans"></div>`);
 
 const weekPage=(w,i)=>page(`<div class="cap">${w.n}</div><div class="wk">${i+1}</div><h1>${w.t}</h1><p class="cl">${w.s}</p>`,'dark wkp');
@@ -37,7 +36,7 @@ const field=t=>{
 };
 const day=(t,n,wk)=>page(`<div class="dh"><div><div class="cap">${T.weeks[wk].n} · ${T.weeks[wk].t}</div><div class="dn">${String(n).padStart(2,'0')}<small>/30</small></div></div><div class="dt">дата ____________</div></div>
 <h2>${t.t}</h2><ol class="st">${t.d.map(x=>`<li>${x}</li>`).join('')}</ol><p class="why">${t.w}</p>
-${t.week?`<div class="wm"><span>В материи за неделю</span>${[1,2,3].map(n=>`<div><em>${n}</em><i></i><small>% к цели</small><i class="s"></i></div>`).join('')}</div>`:''}${t.final?`<table class="mt cmp"><tr><th>Замер</th><th>День 0</th><th>День 30</th></tr>${T.metrics.map(m=>`<tr><td>${m}</td><td></td><td></td></tr>`).join('')}</table><div class="wm"><span>3 результата в материи · итог</span>${[1,2,3].map(n=>`<div><em>${n}</em><i></i><small>есть?</small><i class="s"></i></div>`).join('')}</div><h3>Что изменилось · я оглянулась</h3><div class="ans"></div>`:field(t)+(t.two||t.three||t.nums?'<div class="ans"></div>':'')}
+${t.week?`<div class="wm"><span>В материи за неделю</span>${[1,2,3].map(n=>`<div><em>${n}</em><i></i><small>% к цели</small><i class="s"></i></div>`).join('')}</div>`:''}${t.final?`<div class="wm"><span>3 результата в материи · итог</span>${[1,2,3].map(n=>`<div><em>${n}</em><i></i><small>есть?</small><i class="s"></i></div>`).join('')}</div><h3>Что изменилось · я оглянулась</h3><div class="ans"></div>`:field(t)+(t.two||t.three||t.nums?'<div class="ans"></div>':'')}
 <div class="ev"><div class="mv"><span>Ход в материи · 5 мин</span><b>1</b><b>2</b><b>3</b><i></i></div><div class="f"><span>Доказательство дня</span><i></i></div><div class="cks"><b><i class="bx"></i>Сделала</b><b><i class="bx"></i>Не била себя</b><b><i class="bx"></i>Кайф был</b></div></div>`,'dp');
 
 const mat=page(`<div class="cap">День 0 · в материи</div><h2>3 результата, которые я потрогаю руками</h2>
