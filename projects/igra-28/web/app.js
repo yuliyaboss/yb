@@ -25,15 +25,20 @@ function startScreen(){$('#nav').classList.add('hide');
  app.innerHTML=`<div class="start"><div class="cap">Игра · 15 минут в день</div><div class="logo">28</div>
  <p class="lead">Каждый день открывается одна дверь. Внутри — задание для души и ход в материи. Через 28 дней оглянись.</p>
  <div class="how"><div><b>Утро, 3 мин.</b> Стань ею: тело, «у меня уже есть», фраза вслух. Сначала состояние, потом действия.</div><div><b>Если — то.</b> Заранее решаешь, что сделаешь, когда захочется слиться.</div><div><b>Задание дня + ход в материи</b> до обеда. Сделала — празднуешь.</div><div><b>Вечер.</b> 3 победы дня и засыпаешь в кадре, где всё уже сбылось.</div><div><b>Завтрашнюю дверь не открыть.</b> Пропустила — не догоняешь, открываешь сегодняшнюю.</div></div>
+ <div><div class="lbl">Мой якорь · утро делаю сразу после…</div><input type="text" id="an" placeholder="кофе / душа / того, как отвела детей"></div>
+ <div><div class="lbl">Кому я скажу сегодня, что начала</div><input type="text" id="wi" placeholder="Имя. Скажи сегодня — так игру не бросают"></div>
  <div><div class="lbl">Дата старта</div><input type="date" id="sd" value="${todayISO()}"></div>
  <button class="btn" id="go">Начать игру</button></div>`;
- $('#go').onclick=()=>{S.start=$('#sd').value||todayISO();save();confetti();render()}}
+ $('#go').onclick=()=>{S.start=$('#sd').value||todayISO();S.anchor=$('#an').value.trim();S.witness=$('#wi').value.trim();save();confetti();render()}}
 
 function gameScreen(){const di=dayIndex(),done=Object.keys(S.done).length;
  const pct=Math.round(done/28*100);const t=todayISO();const m=S.mins[t]||[];
  const goalsSet=S.goals.some(g=>g.mat);
  let h=`<div class="hero"><div><div class="cap">${di<1?'Старт '+S.start.split('-').reverse().join('.'):di>28?'Игра пройдена':'Неделя '+(weekOf(Math.min(di,28))+1)+' · '+G.weeks[weekOf(Math.min(di,28))].t}</div><div class="big">${String(Math.max(0,Math.min(di,28))).padStart(2,'0')}<small>/28</small></div></div><div class="muted" style="text-align:right">открыто ${done}<br>из 28</div></div>
  <div class="bar"><i style="width:${pct}%"></i></div>`;
+ if(di>=2&&di<=28){let st=0;for(let k=di;k>=1;k--){if(S.done[k])st++;else if(k!==di)break}
+  const missY=!S.done[di-1],missTwo=missY&&di>=3&&!S.done[di-2];
+  h+=missY?`<div class="warn ${missTwo?'hard':''}"><b>${missTwo?'Два дня мимо. Сегодня возвращаемся.':'Вчера дверь не закрыта.'}</b>Не догоняй. Закрой сегодняшнюю, хотя бы минимальный день — 2 минуты. Два пропуска подряд не делаем.</div>`:`<div class="streak">Серия: <b>${st}</b> ${st%10==1&&st!==11?'день':st%10>=2&&st%10<=4&&(st<12||st>14)?'дня':'дней'} подряд</div>`}
  if(di>=1&&di<=28){h+=`<div class="card"><div class="k" style="color:var(--gold)">Минимумы сегодня · в материи</div><div class="mins">${S.goals.some(g=>g.min)?'':'<span class="muted">Впиши минимум в день во вкладке «Цели» — здесь появятся кнопки.</span>'}${G.spheres.map((s,i)=>S.goals[i].min?`<button class="chip ${m[i]?'on':''}" data-m="${i}">${s}</button>`:'').join('')}</div></div>`}
  h+=mapBlock();
  G.weeks.forEach((w,wi)=>{h+=`<div class="wk"><b>${w.n} · ${w.t}</b><span>${w.s}</span></div><div class="grid">`;
@@ -48,7 +53,7 @@ function openDay(n){const d=G.days[n-1],w=G.weeks[weekOf(n)];$('#nav').classList
  const iam=S.iam?esc(S.iam):'Я та, кто… (впиши во вкладке «Цели»)';
  app.innerHTML=`<button class="back" id="bk">← все двери</button>
  <div class="cap">Неделя ${w.n} · ${w.t}</div><div class="dn">${String(n).padStart(2,'0')}</div><h2>${d.t}</h2>
- <div class="card"><div class="k" style="color:var(--fux)">Утро · стать · 3 минуты</div>
+ <div class="card"><div class="k" style="color:var(--fux)">Утро · стать · 3 минуты${S.anchor?` · после: ${esc(S.anchor)}`:""}</div>
   ${[['Тело','Дыхание 4·4·8 шесть раз или 30 прыжков. Сначала состояние, потом действия.'],['«У меня уже есть»','1 минута: проживи главную цель как случившуюся. Не «хочу», а «есть». Почувствуй в груди.'],['Фраза вслух',iam]].map((x,i)=>`<div class="check sm ${mo[i]?'on':''}" data-mo="${i}"><i></i><div><b>${x[0]}</b><small>${x[1]}</small></div></div>`).join('')}
   <div class="lbl">Если сегодня… то я…</div><input type="text" id="it" placeholder="Если захочу отложить — то делаю первые 2 минуты" value="${esc(S.it[n])}"></div>
  <div class="card in"><div class="k">Внутри · 10–15 минут</div><p>${d.in}</p><textarea id="ans" placeholder="${esc(d.q)}">${esc(S.ans[n])}</textarea></div>
@@ -58,7 +63,8 @@ function openDay(n){const d=G.days[n-1],w=G.weeks[weekOf(n)];$('#nav').classList
  <div class="card"><div class="k" style="color:var(--gold)">Вечер · 3 победы дня</div><p class="muted" style="margin-bottom:6px">Смотри назад, а не на разрыв до цели. Даже крошечные.</p>
   ${[0,1,2].map(i=>`<input type="text" data-w="${i}" placeholder="Победа ${i+1}" value="${esc(wn[i])}" style="margin:4px 0">`).join('')}
   <div class="check sm ${S.sl[n]?'on':''}" id="sl" style="margin-bottom:0"><i></i><div><b>Засыпаю в кадре</b><small>Последняя мысль дня — сцена, где всё уже сбылось.</small></div></div></div>
- <button class="btn" id="dn">${S.done[n]?'Дверь закрыта ✓':'Готово — закрыть дверь'}</button>`;
+ <button class="btn" id="dn">${S.done[n]?'Дверь закрыта ✓':'Готово — закрыть дверь'}</button>
+ ${S.done[n]?'':`<button class="btn ghost" id="mn" style="margin-top:10px">Нет сил — минимальный день</button><p class="muted" style="text-align:center;margin-top:6px">Минимум: 6 вдохов 4·4·8 и одна победа. Засчитывается. Ты остаёшься в игре.</p>`}`;
  scrollTo(0,0);
  const keep=()=>{S.ans[n]=$('#ans').value;S.it[n]=$('#it').value;S.wins[n]=[...app.querySelectorAll('[data-w]')].map(e=>e.value);save()};
  app.querySelectorAll('input,textarea').forEach(e=>e.oninput=keep);
@@ -66,6 +72,7 @@ function openDay(n){const d=G.days[n-1],w=G.weeks[weekOf(n)];$('#nav').classList
  $('#sl').onclick=()=>{S.sl[n]=!S.sl[n];save();$('#sl').classList.toggle('on')};
  $('#oc').onclick=()=>{S.out[n]=!S.out[n];save();$('#oc').classList.toggle('on');if(S.out[n]){confetti();toast('Да! Я это сделала')}};
  $('#bk').onclick=()=>{keep();render()};
+ if($('#mn'))$('#mn').onclick=()=>{keep();const w=(S.wins[n]||[]).filter(Boolean);if(!w.length){toast('Впиши одну победу');$('[data-w="0"]').focus();return}S.done[n]=todayISO();S.minDay=S.minDay||{};S.minDay[n]=1;w.forEach(t=>S.bank.unshift({d:n,t}));save();confetti();toast('Минимум засчитан. Ты в игре');setTimeout(render,900)};
  if(d.goals)$('#tog').onclick=()=>{keep();setTab('goals')};
  $('#dn').onclick=()=>{keep();if(!S.done[n]){S.done[n]=todayISO();(S.wins[n]||[]).filter(Boolean).forEach(t=>S.bank.unshift({d:n,t}));save();confetti();toast(n===28?'Ты прошла игру!':d.week?'Неделя закрыта!':'День '+n+' ✓')}setTimeout(render,900)}}
 
