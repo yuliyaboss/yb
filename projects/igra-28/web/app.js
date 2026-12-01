@@ -53,13 +53,13 @@ function openDay(n){const d=G.days[n-1],w=G.weeks[weekOf(n)];$('#nav').classList
  app.innerHTML=`<button class="back" id="bk">← все двери</button>
  <div class="cap">Неделя ${w.n} · ${w.t}</div><div class="dn">${String(n).padStart(2,'0')}</div><h2>${d.t}</h2>
  <div class="card"><div class="k" style="color:var(--fux)">Утро · стать · 3 минуты${S.anchor?` · после: ${esc(S.anchor)}`:""}</div>
-  ${[['Тело','Дыхание 4·4·8 шесть раз или 30 прыжков. Сначала состояние, потом действия.'],['Благодарность заранее','1 минута: рука на сердце, дыши в сердце. Поблагодари за главную цель так, будто она уже сбылась. Благодарность — это чувство «уже получено».'],['Фраза вслух',iam]].map((x,i)=>`<div class="check sm ${mo[i]?'on':''}" data-mo="${i}"><i></i><div><b>${x[0]}</b><small>${x[1]}</small></div></div>`).join('')}
-  <div class="lbl">Если сегодня… то я…</div><input type="text" id="it" placeholder="Если захочу отложить — то делаю первые 2 минуты" value="${esc(S.it[n])}"></div>
+  ${[['Тело','5-4-3-2-1 — встала. Дыхание 4·4·8 шесть раз или 30 прыжков. 2 минуты дневного света на улице или у окна. Телефон — после утра.'],['Благодарность заранее','1 минута: рука на сердце, дыши в сердце. Поблагодари за главную цель так, будто она уже сбылась. Благодарность — это чувство «уже получено».'],['Зеркало','Посмотри себе в глаза, скажи фразу и «Я достаточна» — и дай себе пять: '+iam]].map((x,i)=>`<div class="check sm ${mo[i]?'on':''}" data-mo="${i}"><i></i><div><b>${x[0]}</b><small>${x[1]}</small></div></div>`).join('')}
+  <div class="lbl">Если сегодня… то я…</div><input type="text" id="it" placeholder="Если захочу отложить — 5-4-3-2-1 и первые 2 минуты" value="${esc(S.it[n])}"></div>
  <div class="card in"><div class="k">Внутри · 10–15 минут</div><p>${d.in}</p><textarea id="ans" placeholder="${esc(d.q)}">${esc(S.ans[n])}</textarea></div>
  ${d.goals?`<button class="btn ghost" id="tog">Открыть «Цели»</button>`:''}
  <div class="card out"><div class="k">В материи · 5 минут · до обеда</div><p>${d.out}</p></div>
  <div class="check ${S.out[n]?'on':''}" id="oc"><i></i>Ход сделан — и я это отпраздновала</div>
- <div class="card"><div class="k" style="color:var(--gold)">Вечер · 3 победы дня</div><p class="muted" style="margin-bottom:6px">Смотри назад, а не на разрыв до цели. Даже крошечные.</p>
+ <div class="card"><div class="k" style="color:var(--gold)">Вечер · 3 победы дня</div><p class="muted" style="margin-bottom:6px">Смотри назад, а не на разрыв до цели. Даже крошечные. Одна — про изобилие, которое ты сегодня заметила.</p>
   ${[0,1,2].map(i=>`<input type="text" data-w="${i}" placeholder="Победа ${i+1}" value="${esc(wn[i])}" style="margin:4px 0">`).join('')}
   <div class="check sm ${(S.ch||{})[n]?'on':''}" id="ch"><i></i><div><b>«Измени!»</b><small>Сегодня я ловила старую себя и возвращалась в новую.</small></div></div>
   <div class="check sm ${S.sl[n]?'on':''}" id="sl" style="margin-bottom:0"><i></i><div><b>Засыпаю в кадре</b><small>Последняя мысль дня — сцена, где всё уже сбылось.</small></div></div></div>
@@ -78,7 +78,7 @@ function openDay(n){const d=G.days[n-1],w=G.weeks[weekOf(n)];$('#nav').classList
  $('#dn').onclick=()=>{keep();if(!S.done[n]){S.done[n]=todayISO();(S.wins[n]||[]).filter(Boolean).forEach(t=>S.bank.unshift({d:n,t}));save();confetti();toast(n===28?'Ты прошла игру!':d.week?'Неделя закрыта!':'День '+n+' ✓')}setTimeout(render,900)}}
 
 function goalsScreen(){let h=`<div class="cap">Одна цель на сферу · обязательная</div><h1 style="margin:6px 0 4px">Цели месяца</h1>
- <p class="muted">В материи — то, что можно посчитать или сфотографировать. Внутри — кем я становлюсь. 4 шага по неделям и минимум на 2–5 минут в день.</p><div class="g"><h3>Моя фраза</h3><input type="text" id="iam" placeholder="Я та, кто… (в настоящем времени)" value="${esc(S.iam)}"><p class="muted" style="margin-top:6px">Говоришь вслух каждое утро. Привычки держатся на том, кем ты себя считаешь.</p></div>`;
+ <p class="muted">В материи — то, что можно посчитать или сфотографировать. Внутри — кем я становлюсь. 4 шага по неделям и минимум на 2–5 минут в день.</p><div class="g"><h3>Моя фраза</h3><input type="text" id="iam" placeholder="Я та, кто… (в настоящем времени)" value="${esc(S.iam)}"><p class="muted" style="margin-top:6px">Говоришь вслух каждое утро. Привычки держатся на том, кем ты себя считаешь. Повторение каждый день переписывает подсознание.</p></div>`;
  G.spheres.forEach((s,i)=>{const g=S.goals[i];h+=`<div class="g"><h3>${s}<span>${g.p||0}%</span></h3>
   <input type="text" data-f="mat" data-i="${i}" placeholder="В материи: результат к дню 28" value="${esc(g.mat)}">
   <input type="text" data-f="inn" data-i="${i}" placeholder="Внутри: кем я становлюсь" value="${esc(g.inn)}">

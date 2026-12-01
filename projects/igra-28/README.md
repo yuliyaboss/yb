@@ -8,3 +8,7 @@
 - Данные хранятся в телефоне (localStorage).
 - Проверка всех дверей: открыть с `?all`.
 - Страница в Claude: `python3 build_artifact.py` → `artifact.html`
+
+## Публикация на Vercel (своя ссылка, без Claude)
+Vercel → Add New → Project → Import `yuliyaboss/yb` → Root Directory: `projects/igra-28/web` → Framework: Other → Deploy.
+Ветка с кодом: `claude/hopeful-ritchie-rk0mm2` (или после слияния — main).
