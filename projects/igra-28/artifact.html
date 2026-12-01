@@ -51,6 +51,10 @@ textarea:focus,input:focus{border-color:var(--fux)}
 .check i{width:26px;height:26px;border-radius:8px;border:2px solid var(--gold);flex:none;display:flex;align-items:center;justify-content:center;font-style:normal;color:var(--ink);font-weight:900}
 .check.on i{background:var(--gold)}.check.on i::after{content:'✓'}
 .check.sm{padding:10px 12px;margin:8px 0;align-items:flex-start;font-size:14px}.check.sm i{width:22px;height:22px}.check.sm small{display:block;font-weight:500;color:var(--mute);font-size:13px;line-height:1.35;margin-top:2px}
+.fr pre{white-space:pre-wrap;word-break:break-word;background:var(--ink3);border-radius:12px;padding:12px;font:500 12.5px/1.45 Manrope;color:#E3D8EC;margin:10px 0}
+.frimg{width:100%;border-radius:14px;margin:6px 0 4px;display:block;max-width:100%}
+.up{text-align:center;margin-top:10px}.row .btn{padding:13px 10px;font-size:13.5px}
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.map figure{position:relative;margin:0}.map img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;display:block}.map figcaption{position:absolute;left:6px;bottom:5px;font:700 10px Manrope;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.7)}
 .lbl{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:16px 0 6px}
 /* goals */
 .g{background:var(--ink2);border-radius:20px;padding:14px;margin:12px 0}
@@ -67,7 +71,7 @@ nav{position:fixed;left:0;right:0;bottom:0;padding-left:max(8px,env(safe-area-in
 nav button{flex:1;max-width:170px;background:none;border:0;color:var(--mute);font:700 12px Manrope;padding:6px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
 nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
 nav button.on{color:var(--fux)}
-.hide{display:none!important}
+.hide,[hidden]{display:none!important}
 .toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.8);background:linear-gradient(160deg,var(--fux),var(--vio));color:#fff;padding:22px 26px;border-radius:22px;font:800 18px Unbounded;text-align:center;opacity:0;pointer-events:none;transition:.3s;z-index:20;max-width:80vw}
 .toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
 canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:19}
@@ -123,8 +127,8 @@ days: [
  {t:'Тело', in:'15 минут только для тела, без телефона. Найди самое тяжёлое чувство и место, где оно сидит в теле. Не уговаривай и не борись: просто чувствуй, дыши туда и разреши ему быть, пока оно не растает. Так эмоция отпускается, а не прячется.', out:'Запишись туда, куда давно откладываешь: врач, спорт, красота.', q:'Тело сказало…'},
  {t:'Итог недели · что ушло', in:'Что я отпустила? Что почувствовала? Сколько места освободилось в голове, доме, днях?', out:'Подари себе свободный вечер.', q:'Ушло…', week:true},
  // неделя 4 · проявиться
- {t:'Одно главное', in:'Какая из шести целей двигает остальные? Опиши её как сцену из фильма: где ты, что видишь, что чувствуешь.', out:'Найди фото этой сцены, поставь на заставку. С сегодняшнего дня засыпай внутри этой сцены, как будто она уже случилась.', q:'Сцена…'},
- {t:'Моя карта', in:'Собери по одному кадру на каждую цель месяца. Только то, что прошло фильтр.', out:'Собери их одной картинкой: на стену и в телефон.', q:'Самый сильный кадр…'},
+ {t:'Одно главное', in:'Какая из шести целей двигает остальные? Опиши её как сцену из фильма: где ты, что видишь, что чувствуешь.', out:'Создай кадр этой сцены во вкладке «Цели» → «Кадр цели» (промпт для ИИ + твоё селфи). Поставь на заставку. С сегодняшнего дня засыпай внутри этой сцены.', goals:true, q:'Сцена…'},
+ {t:'Моя карта', in:'Во вкладке «Цели» создай кадр для каждой цели: опиши сцену, собери промпт, сгенерируй с селфи, загрузи. Карта соберётся сама на главном экране.', goals:true, out:'Собери их одной картинкой: на стену и в телефон.', q:'Самый сильный кадр…'},
  {t:'Режим новой версии', in:'Утро, день, вечер: максимум по 3 дела. Когда я себя люблю? Что убираю из дня навсегда?', out:'Проживи сегодняшний день по этому режиму.', q:'Утро… День… Вечер…'},
  {t:'Большой шаг', in:'Какой шаг к главной цели самый страшный? Сделай его до обеда, пока голова не начала договариваться. Отдай результат: ты делаешь шаг, а исход — не твоя забота.', out:'Сделай его сегодня.', q:'Я сделала…'},
  {t:'Проявиться', in:'Скажи о своём главном желании вслух: сторис, пост, подруге, партнёру. Без оправданий.', out:'Опубликуй или отправь.', q:'Было страшно… случилось…'},
@@ -168,7 +172,8 @@ function gameScreen(){const di=dayIndex(),done=Object.keys(S.done).length;
  const goalsSet=S.goals.some(g=>g.mat);
  let h=`<div class="hero"><div><div class="cap">${di<1?'Старт '+S.start.split('-').reverse().join('.'):di>28?'Игра пройдена':'Неделя '+(weekOf(Math.min(di,28))+1)+' · '+G.weeks[weekOf(Math.min(di,28))].t}</div><div class="big">${String(Math.max(0,Math.min(di,28))).padStart(2,'0')}<small>/28</small></div></div><div class="muted" style="text-align:right">открыто ${done}<br>из 28</div></div>
  <div class="bar"><i style="width:${pct}%"></i></div>`;
- if(goalsSet&&di>=1&&di<=28){h+=`<div class="card"><div class="k" style="color:var(--gold)">Минимумы сегодня · в материи</div><div class="mins">${G.spheres.map((s,i)=>S.goals[i].min?`<button class="chip ${m[i]?'on':''}" data-m="${i}">${s}</button>`:'').join('')}</div></div>`}
+ if(di>=1&&di<=28){h+=`<div class="card"><div class="k" style="color:var(--gold)">Минимумы сегодня · в материи</div><div class="mins">${S.goals.some(g=>g.min)?'':'<span class="muted">Впиши минимум в день во вкладке «Цели» — здесь появятся кнопки.</span>'}${G.spheres.map((s,i)=>S.goals[i].min?`<button class="chip ${m[i]?'on':''}" data-m="${i}">${s}</button>`:'').join('')}</div></div>`}
+ h+=mapBlock();
  G.weeks.forEach((w,wi)=>{h+=`<div class="wk"><b>${w.n} · ${w.t}</b><span>${w.s}</span></div><div class="grid">`;
   for(let k=1;k<=7;k++){const n=wi*7+k;const open=ALL||n<=di;const cls=['door',S.done[n]?'done':'',open?'open':'lock',n===di&&!S.done[n]?'today':''].join(' ');h+=`<div class="${cls}" data-d="${n}">${n}</div>`}
   h+='</div>'});
@@ -207,6 +212,7 @@ function goalsScreen(){let h=`<div class="cap">Одна цель на сферу
  G.spheres.forEach((s,i)=>{const g=S.goals[i];h+=`<div class="g"><h3>${s}<span>${g.p||0}%</span></h3>
   <input type="text" data-f="mat" data-i="${i}" placeholder="В материи: результат к дню 28" value="${esc(g.mat)}">
   <input type="text" data-f="inn" data-i="${i}" placeholder="Внутри: кем я становлюсь" value="${esc(g.inn)}">
+  ${frameBlock(i)}
   <div class="lbl">Шаги по неделям</div>${[0,1,2,3].map(k=>`<div class="st"><b class="${g.sd[k]?'on':''}" data-s="${i}-${k}">${k+1}</b><input type="text" data-step="${i}-${k}" placeholder="Неделя ${k+1}" value="${esc(g.steps[k])}"></div>`).join('')}
   <div class="lbl">Минимум в день</div><input type="text" data-f="min" data-i="${i}" placeholder="2–5 минут, каждый день" value="${esc(g.min)}">
   <div class="lbl">Прогресс</div><input type="range" min="0" max="100" step="5" value="${g.p||0}" data-p="${i}"></div>`});
@@ -215,7 +221,39 @@ function goalsScreen(){let h=`<div class="cap">Одна цель на сферу
  app.querySelectorAll('[data-f]').forEach(e=>e.oninput=()=>{S.goals[+e.dataset.i][e.dataset.f]=e.value;save()});
  app.querySelectorAll('[data-step]').forEach(e=>e.oninput=()=>{const[i,k]=e.dataset.step.split('-').map(Number);S.goals[i].steps[k]=e.value;save()});
  app.querySelectorAll('[data-s]').forEach(e=>e.onclick=()=>{const[i,k]=e.dataset.s.split('-').map(Number);S.goals[i].sd[k]=!S.goals[i].sd[k];save();e.classList.toggle('on');if(S.goals[i].sd[k])confetti()});
- app.querySelectorAll('[data-p]').forEach(e=>e.oninput=()=>{const i=+e.dataset.p;S.goals[i].p=+e.value;save();e.closest('.g').querySelector('h3 span').textContent=e.value+'%'})}
+ app.querySelectorAll('[data-p]').forEach(e=>e.oninput=()=>{const i=+e.dataset.p;S.goals[i].p=+e.value;save();e.closest('.g').querySelector('h3 span').textContent=e.value+'%'});
+ bindFrames()}
+
+
+// ---------- кадр цели (ИИ) ----------
+const STYLES={'Кино':'cinematic film still, 35mm, soft natural light, shallow depth of field','Old money':'quiet luxury, old money aesthetic, warm muted tones, elegant and timeless','Глянец':'high-end fashion magazine editorial, polished lighting','Тёплый вечер':'golden hour, warm cozy light, candid moment'};
+S.frames=S.frames||{};
+let sampler=null;try{window.claude&&window.claude.use&&window.claude.use('sample').then(x=>{sampler=x;document.querySelectorAll('.ai-up').forEach(b=>b.hidden=!x)}).catch(()=>{})}catch(e){}
+function buildPrompt(desc,style,mat){return `Edit image 1 and keep it a real photograph. Keep the exact face, identity, age, skin tone and features of the woman from image 1 — she must be instantly recognizable. Photorealistic scene: ${desc||mat}. Her goal is already achieved and she feels it: calm, confident, joyful. Style: ${STYLES[style]||STYLES['Кино']}. Natural skin texture, realistic hands, believable details. Format: vertical 4:5.
+Negative: no text, no logos, no extra fingers, no plastic skin, no cartoon, no face change, no distortion.`}
+function frameBlock(i){const f=S.frames[i]||{};const g=S.goals[i];
+ return `<div class="fr"><div class="lbl" style="margin-top:12px">Кадр цели · фото для карты</div>
+ ${f.img?`<img class="frimg" src="${f.img}" alt="Кадр цели ${esc(G.spheres[i])}">`:''}
+ <textarea data-fd="${i}" placeholder="Опиши сцену, где цель уже сбылась: где ты, что на тебе, что вокруг, что чувствуешь" style="min-height:80px">${esc(f.desc)}</textarea>
+ <div class="mins">${Object.keys(STYLES).map(k=>`<button class="chip ${(f.style||'Кино')===k?'on':''}" data-fs="${i}" data-v="${k}">${k}</button>`).join('')}</div>
+ <div class="row" style="margin-top:10px"><button class="btn ghost" data-fp="${i}">Собрать промпт</button><button class="btn ghost ai-up" data-fa="${i}" ${sampler?'':'hidden'}>Усилить с Claude</button></div>
+ <div class="pr ${f.prompt?'':'hide'}" id="pr${i}"><pre>${esc(f.prompt)}</pre><button class="btn" data-fc="${i}">Скопировать промпт</button>
+ <p class="muted" style="margin-top:8px">1. Открой Gemini, ChatGPT или Syntx.<br>2. Прикрепи своё селфи при дневном свете — это фото 1.<br>3. Вставь промпт. Готовый кадр загрузи сюда.</p></div>
+ <label class="btn ghost up">${f.img?'Заменить кадр':'Загрузить готовый кадр'}<input type="file" accept="image/*" data-fu="${i}" hidden></label></div>`}
+function resize(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=720,k=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.82))};im.src=r.result};r.readAsDataURL(file)}
+function bindFrames(){const F=i=>S.frames[i]=S.frames[i]||{};
+ app.querySelectorAll('[data-fd]').forEach(e=>e.oninput=()=>{F(+e.dataset.fd).desc=e.value;save()});
+ app.querySelectorAll('[data-fs]').forEach(e=>e.onclick=()=>{F(+e.dataset.fs).style=e.dataset.v;save();e.parentNode.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===e))});
+ const show=i=>{const b=$('#pr'+i);b.classList.remove('hide');b.querySelector('pre').textContent=S.frames[i].prompt};
+ app.querySelectorAll('[data-fp]').forEach(e=>e.onclick=()=>{const i=+e.dataset.fp,f=F(i);if(!f.desc&&!S.goals[i].mat){toast('Опиши сцену');return}f.prompt=buildPrompt(f.desc,f.style,S.goals[i].mat);save();show(i)});
+ app.querySelectorAll('[data-fa]').forEach(e=>e.onclick=async()=>{const i=+e.dataset.fa,f=F(i);if(!sampler||(!f.desc&&!S.goals[i].mat)){toast('Опиши сцену');return}e.disabled=true;e.textContent='Claude пишет…';
+  try{const r=await sampler(`Ты — арт-директор фотосессий. Напиши ОДИН промпт на английском для генерации фотореалистичного кадра в Gemini/ChatGPT по селфи пользователя (image 1). Сохрани лицо и личность женщины с image 1. Сцена (описание пользователя, по-русски): "${f.desc||S.goals[i].mat}". Цель: "${S.goals[i].mat}". Стиль: ${STYLES[f.style||'Кино']}. Цель уже сбылась — передай чувство. Добавь формат vertical 4:5 и строку Negative. Верни только промпт, без пояснений.`,{modelTier:'quick'});f.prompt=(r.text||'').trim()||buildPrompt(f.desc,f.style,S.goals[i].mat)}catch(err){f.prompt=buildPrompt(f.desc,f.style,S.goals[i].mat)}
+  save();show(i);e.disabled=false;e.textContent='Усилить с Claude'});
+ app.querySelectorAll('[data-fc]').forEach(e=>e.onclick=()=>{const t=S.frames[+e.dataset.fc].prompt;try{navigator.clipboard.writeText(t).then(()=>toast('Скопировано'),()=>sel(e))}catch(x){sel(e)}});
+ function sel(e){const pre=e.parentNode.querySelector('pre');const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Выделено — скопируй')}
+ app.querySelectorAll('[data-fu]').forEach(e=>e.onchange=()=>{const i=+e.dataset.fu;if(!e.files[0])return;resize(e.files[0],url=>{F(i).img=url;save();confetti();goalsScreen()})})}
+function mapBlock(){const fr=G.spheres.map((s,i)=>S.frames[i]&&S.frames[i].img?{s,img:S.frames[i].img}:null).filter(Boolean);
+ if(!fr.length)return '';return `<div class="card"><div class="k" style="color:var(--fux)">Моя карта</div><div class="map">${fr.map(f=>`<figure><img src="${f.img}" alt="${esc(f.s)}"><figcaption>${esc(f.s)}</figcaption></figure>`).join('')}</div></div>`}
 
 function bankScreen(){let h=`<div class="cap">Что появилось в материи</div><h1 style="margin:6px 0 4px">Копилка</h1>
  <p class="muted">Деньги, вещи, сделанное, новые люди, закрытое. Всё, что можно потрогать.</p>

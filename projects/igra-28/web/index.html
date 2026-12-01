@@ -63,6 +63,10 @@ textarea:focus,input:focus{border-color:var(--fux)}
 .check i{width:26px;height:26px;border-radius:8px;border:2px solid var(--gold);flex:none;display:flex;align-items:center;justify-content:center;font-style:normal;color:var(--ink);font-weight:900}
 .check.on i{background:var(--gold)}.check.on i::after{content:'✓'}
 .check.sm{padding:10px 12px;margin:8px 0;align-items:flex-start;font-size:14px}.check.sm i{width:22px;height:22px}.check.sm small{display:block;font-weight:500;color:var(--mute);font-size:13px;line-height:1.35;margin-top:2px}
+.fr pre{white-space:pre-wrap;word-break:break-word;background:var(--ink3);border-radius:12px;padding:12px;font:500 12.5px/1.45 Manrope;color:#E3D8EC;margin:10px 0}
+.frimg{width:100%;border-radius:14px;margin:6px 0 4px;display:block;max-width:100%}
+.up{text-align:center;margin-top:10px}.row .btn{padding:13px 10px;font-size:13.5px}
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.map figure{position:relative;margin:0}.map img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;display:block}.map figcaption{position:absolute;left:6px;bottom:5px;font:700 10px Manrope;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.7)}
 .lbl{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:16px 0 6px}
 /* goals */
 .g{background:var(--ink2);border-radius:20px;padding:14px;margin:12px 0}
@@ -79,7 +83,7 @@ nav{position:fixed;left:0;right:0;bottom:0;background:rgba(20,8,31,.94);backdrop
 nav button{flex:1;max-width:170px;background:none;border:0;color:var(--mute);font:700 12px Manrope;padding:6px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
 nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
 nav button.on{color:var(--fux)}
-.hide{display:none!important}
+.hide,[hidden]{display:none!important}
 .toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.8);background:linear-gradient(160deg,var(--fux),var(--vio));color:#fff;padding:22px 26px;border-radius:22px;font:800 18px Unbounded;text-align:center;opacity:0;pointer-events:none;transition:.3s;z-index:20;max-width:80vw}
 .toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
 canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:19}
