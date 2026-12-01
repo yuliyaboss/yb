@@ -1,0 +1,222 @@
+<title>28 дней</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;700;800&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#14081F;--ink2:#22132F;--ink3:#2E1D3D;--fux:#FF2D95;--vio:#7B2CFF;--gold:#F5C46B;--txt:#F4EEF8;--mute:#A99CB6;--line:#3A2A4A}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--ink);color:var(--txt);font-family:Manrope,system-ui,sans-serif;min-height:100%}
+body{padding-block:0 calc(76px + env(safe-area-inset-bottom,0px));padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}
+.wrap{max-width:520px;margin:0 auto;padding-block:18px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-family:Unbounded;font-weight:800;font-size:28px;line-height:1.1}
+h2{font-family:Unbounded;font-weight:800;font-size:21px;line-height:1.15;margin:4px 0 12px}
+.cap{font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--fux)}
+.lead{font-family:'Playfair Display',serif;font-style:italic;font-size:17px;line-height:1.45;color:#E3D8EC}
+.muted{color:var(--mute);font-size:13px}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font:800 15px Manrope;color:#fff;background:linear-gradient(90deg,var(--fux),var(--vio));cursor:pointer}
+.btn.ghost{background:var(--ink3);color:var(--txt)}
+.card{background:var(--ink2);border-radius:20px;padding:16px;margin:12px 0}
+.card .k{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px}
+.card.in .k{color:var(--fux)} .card.out .k{color:var(--gold)} .card.out{border:1px solid rgba(245,196,107,.35)}
+.card p{font-size:16px;line-height:1.5}
+textarea,input[type=text],input[type=date]{width:100%;background:var(--ink3);border:1px solid var(--line);border-radius:14px;color:var(--txt);font:500 15px Manrope;padding:12px;outline:none}
+textarea{min-height:110px;resize:vertical;margin-top:10px}
+textarea:focus,input:focus{border-color:var(--fux)}
+/* hero */
+.hero{display:flex;justify-content:space-between;align-items:flex-end;margin:6px 0 14px}
+.big{font-family:Unbounded;font-weight:800;font-size:44px;line-height:1;background:linear-gradient(90deg,var(--fux),var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
+.big small{font-size:15px;-webkit-text-fill-color:var(--mute)}
+.bar{height:6px;background:var(--ink3);border-radius:6px;overflow:hidden;margin:6px 0 4px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--fux),var(--vio));border-radius:6px}
+/* doors */
+.wk{margin:16px 0 6px;display:flex;align-items:baseline;gap:8px}.wk b{font-family:Unbounded;font-size:13px;white-space:nowrap}.wk span{font-size:12px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.door{aspect-ratio:3/4;border-radius:12px;background:var(--ink2);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 16px Unbounded;color:var(--mute);position:relative;cursor:pointer;transition:transform .15s}
+.door:active{transform:scale(.94)}
+.door.open{color:var(--txt);border-color:var(--fux)}
+.door.today{background:linear-gradient(160deg,var(--fux),var(--vio));color:#fff;border:0;box-shadow:0 0 0 3px rgba(255,45,149,.25),0 8px 24px rgba(255,45,149,.35);animation:pulse 2s infinite}
+.door.done{background:linear-gradient(160deg,#F9DC9C,var(--gold));color:var(--ink);border:0;animation:none;box-shadow:none}
+.door.lock::after{content:'';position:absolute;bottom:7px;width:9px;height:7px;border:1.5px solid var(--mute);border-radius:2px;opacity:.7}
+.door.lock::before{content:'';position:absolute;bottom:13px;width:6px;height:5px;border:1.5px solid var(--mute);border-bottom:0;border-radius:4px 4px 0 0;opacity:.7}
+.door.done::after{content:'✓';position:absolute;top:4px;right:6px;font-size:10px}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(255,45,149,.12),0 8px 24px rgba(255,45,149,.35)}}
+/* minimums */
+.mins{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:1px solid var(--line);background:var(--ink3);color:var(--txt);border-radius:30px;padding:9px 13px;font:700 13px Manrope;cursor:pointer}
+.chip.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+/* day */
+.back{background:none;border:0;color:var(--mute);font:700 14px Manrope;margin-bottom:8px;cursor:pointer}
+.dn{font-family:Unbounded;font-weight:800;font-size:54px;line-height:1;background:linear-gradient(90deg,var(--fux),var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
+.row{display:flex;gap:10px;align-items:center}
+.check{display:flex;align-items:center;gap:12px;font-weight:700;font-size:16px;padding:14px;background:var(--ink2);border-radius:16px;margin:12px 0;cursor:pointer}
+.check i{width:26px;height:26px;border-radius:8px;border:2px solid var(--gold);flex:none;display:flex;align-items:center;justify-content:center;font-style:normal;color:var(--ink);font-weight:900}
+.check.on i{background:var(--gold)}.check.on i::after{content:'✓'}
+.lbl{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:16px 0 6px}
+/* goals */
+.g{background:var(--ink2);border-radius:20px;padding:14px;margin:12px 0}
+.g h3{font-family:Unbounded;font-size:15px;margin-bottom:8px;display:flex;justify-content:space-between}
+.g h3 span{color:var(--gold);font-size:13px}
+.g input[type=text]{margin:4px 0}
+.g .two{display:grid;grid-template-columns:1fr;gap:4px}
+.st{display:flex;gap:8px;align-items:center}.st b{flex:none;width:28px;height:28px;border-radius:8px;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--mute);cursor:pointer}.st b.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+input[type=range]{width:100%;accent-color:var(--fux)}
+/* bank */
+.item{border-bottom:1px solid var(--line);padding:12px 0;display:flex;gap:12px}.item em{font-style:normal;font-size:12px;color:var(--gold);font-weight:800;flex:none;width:44px}
+/* tabs */
+nav{position:fixed;left:0;right:0;bottom:0;padding-left:max(8px,env(safe-area-inset-left,0px))!important;padding-right:max(8px,env(safe-area-inset-right,0px))!important;background:rgba(20,8,31,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{flex:1;max-width:170px;background:none;border:0;color:var(--mute);font:700 12px Manrope;padding:6px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
+nav button.on{color:var(--fux)}
+.hide{display:none!important}
+.toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.8);background:linear-gradient(160deg,var(--fux),var(--vio));color:#fff;padding:22px 26px;border-radius:22px;font:800 18px Unbounded;text-align:center;opacity:0;pointer-events:none;transition:.3s;z-index:20;max-width:80vw}
+.toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:19}
+.start{min-height:calc(100vh - 40px);display:flex;flex-direction:column;justify-content:center;gap:18px}
+.logo{font-family:Unbounded;font-weight:800;font-size:110px;line-height:.9;background:linear-gradient(160deg,var(--fux),var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
+.how{display:grid;gap:8px}.how div{background:var(--ink2);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.4}.how b{color:var(--fux)}
+
+.door:focus-visible,.btn:focus-visible,.chip:focus-visible,nav button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.door.today{animation:none}}</style>
+
+<canvas id="cf"></canvas>
+<div class="toast" id="toast"></div>
+<main class="wrap" id="app"></main>
+<nav id="nav" class="hide">
+ <button data-t="game" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Игра</button>
+ <button data-t="goals"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Цели</button>
+ <button data-t="bank"><svg viewBox="0 0 24 24"><path d="M4 8h16v12H4z"/><path d="M8 8V5h8v3"/><path d="M9 13h6"/></svg>Копилка</button>
+</nav>
+
+<script>// Игра · 28 дней — все тексты здесь.
+// in: внутреннее задание (15 мин), out: ход в материи, q: подсказка для поля ответа
+window.GAME = {
+spheres: ['Я','Пара','Дети · семья','Дело','Деньги','Яркость'],
+weeks: [
+ {n:1, t:'Опора', s:'Перестаю себя бить. Ставлю цели.'},
+ {n:2, t:'Истинное', s:'Мой дар. Чего я хочу на самом деле.'},
+ {n:3, t:'Убрать лишнее', s:'Чужое, хвосты, старые реакции.'},
+ {n:4, t:'Проявиться', s:'Главное желание, смелые шаги, точка «после».'},
+],
+days: [
+ // неделя 1 · опора
+ {t:'Точка «до»', in:'Сделай фото себя без фильтра. Напиши, как ты живёшь сейчас: что радует и что бесит. Не перечитывай до дня 28.', out:'Создай в телефоне альбом «28 дней». Первое фото — туда.', q:'Как я живу сейчас…'},
+ {t:'Встреча с внутренним ребёнком', in:'Включи медитацию «внутренний ребёнок» на 10 минут. Сядь рядом с маленькой собой. Спроси: «Чего ты от меня ждала всё это время?»', out:'Сделай для неё сегодня одну вещь: купи, приготовь, разреши.', q:'Она ждала от меня…'},
+ {t:'Тиран → любящая мама', in:'Выпиши 5 фраз, которыми ты себя ругаешь. Напротив каждой — что сказала бы любящая мама. Скажи новые вслух.', out:'Поставь на заставку своё детское фото.', q:'Тиран: … / Мама: …'},
+ {t:'Фильтр желаний', in:'Выпиши 15 своих желаний. Каждое проверь: моё или чужое? радость или доказать? Чужое и «доказать» вычеркни без вины.', out:'Отпишись от 10 аккаунтов, которые продают тебе чужую жизнь.', q:'Остались мои желания…'},
+ {t:'Цели месяца', in:'Из того, что осталось, поставь одну цель на каждую сферу. Для каждой: что будет в материи (цифра или фото) и кем я становлюсь внутри. Впиши во вкладку «Цели».', out:'Напиши 6 целей от руки и повесь там, где видишь каждый день.', q:'Самая важная из шести…', goals:true},
+ {t:'Декомпозиция', in:'Для каждой цели: 4 шага по неделям и ежедневный минимум на 2–5 минут. Впиши во вкладку «Цели». Минимумы будешь отмечать каждый день.', out:'Поставь в телефон напоминания на свои минимумы.', q:'Что будет самым трудным…', goals:true},
+ {t:'Итог недели · письмо от мамы', in:'Напиши себе письмо от идеальной любящей мамы: чем она гордится, что разрешает, что обещает.', out:'Подари себе одну вещь из того, о чём давно мечтала.', q:'Дорогая моя…', week:true},
+ // неделя 2 · истинное
+ {t:'Когда я забываю о времени', in:'Вспомни 3 момента, когда ты забыла о времени. Что ты делала? Что их объединяет?', out:'Сделай это сегодня 30 минут.', q:'Меня объединяет…'},
+ {t:'Чего мне не хватало', in:'Каких героев детства ты любила? За что тебя ругали? Чего больше всего не хватало? То, чего не хватало, ты лучше всех можешь дать миру.', out:'Дай это сегодня одному человеку.', q:'Мне не хватало…'},
+ {t:'Спроси 5 людей', in:'Напиши пятерым: «За что ты меня ценишь? Что у меня получается само?» Обведи то, что повторяется.', out:'Отправь 5 сообщений прямо сейчас.', q:'Повторяется…'},
+ {t:'Чувство за желанием', in:'За каждой целью месяца: какое чувство я на самом деле ищу? Свобода, безопасность, восхищение, лёгкость?', out:'Подари себе это чувство сегодня самым простым способом.', q:'Я ищу чувство…'},
+ {t:'Формула дара', in:'Одна фраза: «Я … (что делаю легко) для … (кого), и от этого … (что меняется)». Напиши 3 варианта, выбери один.', out:'Скажи или опубликуй эту фразу.', q:'Я …'},
+ {t:'Деньги без драмы', in:'Честно цифрами: сколько есть, сколько должна, сколько приходит. Выбери ОДНО, что закрываешь первым, и что себе за это подаришь.', out:'Сделай сегодня первый платёж или отложи первую сумму.', q:'Первым закрываю…'},
+ {t:'Итог недели · копилка', in:'Что появилось в материи за 2 недели? Открой «Копилку», допиши всё: деньги, вещи, сделанное, новые люди. Проценты по целям — во вкладке «Цели».', out:'Отметь себя чем-то приятным.', q:'Я удивилась…', week:true},
+ // неделя 3 · убрать лишнее
+ {t:'Рюкзак камней', in:'Что ты тащишь? «Должна», чужие ожидания, вина, контроль, удобство для других. Выпиши конкретно.', out:'Скажи сегодня одно «нет».', q:'Я снимаю…'},
+ {t:'Утечки', in:'Выпиши всё незакрытое: обещания, хвосты, недоделки. Каждый тихо ест энергию.', out:'Закрой 3 мелких прямо сегодня.', q:'Закрыла…'},
+ {t:'Старая реакция → новый выбор', in:'3 ситуации, где ты всегда реагируешь по-старому (цена, отказ, крик, молчание). Напротив каждой — новый выбор.', out:'Проживи сегодня один новый выбор.', q:'Ситуация → старое → новое'},
+ {t:'Пространство', in:'Одна зона дома. Всё, что не любимое, «на всякий случай», не твоё — уходит.', out:'Выброси или отдай 28 вещей. Фото до и после.', q:'Освободилось…'},
+ {t:'Люди и информация', in:'От кого и от чего после контакта тебе пусто? С кем ты держишь дистанцию с сегодняшнего дня?', out:'Выйди из 3 чатов. Выключи 5 уведомлений.', q:'Я выбираю дистанцию с…'},
+ {t:'Тело', in:'15 минут только для тела: ванна, растяжка, крем, танец. Без телефона. Где в теле ты держишь напряжение? Подыши туда.', out:'Запишись туда, куда давно откладываешь: врач, спорт, красота.', q:'Тело сказало…'},
+ {t:'Итог недели · что ушло', in:'Что я отпустила? Что почувствовала? Сколько места освободилось в голове, доме, днях?', out:'Подари себе свободный вечер.', q:'Ушло…', week:true},
+ // неделя 4 · проявиться
+ {t:'Одно главное', in:'Какая из шести целей двигает остальные? Опиши её как сцену из фильма: где ты, что видишь, что чувствуешь.', out:'Найди или сгенерируй фото этой сцены и поставь на заставку.', q:'Сцена…'},
+ {t:'Моя карта', in:'Собери по одному кадру на каждую цель месяца. Только то, что прошло фильтр.', out:'Собери их одной картинкой: на стену и в телефон.', q:'Самый сильный кадр…'},
+ {t:'Режим новой версии', in:'Утро, день, вечер: максимум по 3 дела. Когда я себя люблю? Что убираю из дня навсегда?', out:'Проживи сегодняшний день по этому режиму.', q:'Утро… День… Вечер…'},
+ {t:'Большой шаг', in:'Какой шаг к главной цели самый страшный? Почему? Что будет, если ты его сделаешь?', out:'Сделай его сегодня.', q:'Я сделала…'},
+ {t:'Проявиться', in:'Скажи о своём главном желании вслух: сторис, пост, подруге, партнёру. Без оправданий.', out:'Опубликуй или отправь.', q:'Было страшно… случилось…'},
+ {t:'Письмо через год', in:'Напиши себе письмо от себя через год. Где ты? Как живёшь? Что она говорит тебе сегодняшней?', out:'Самый смелый подарок себе — сегодня или с точной датой.', q:'Привет, это я через год…'},
+ {t:'Точка «после»', in:'Сделай фото, как в день 1. Перечитай день 1. Положи фото рядом. Открой «Цели» и «Копилку». Оглянись.', out:'Отпразднуй. Ты это сделала сама.', q:'Я оглянулась и…', final:true},
+]};
+</script>
+<script>(()=>{
+const G=window.GAME, KEY='igra28';
+const $=s=>document.querySelector(s), app=$('#app');
+const blankGoals=()=>G.spheres.map(()=>({mat:'',inn:'',min:'',steps:['','','',''],sd:[0,0,0,0],p:0}));
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+S=S||{start:null,done:{},ans:{},ev:{},out:{},goals:blankGoals(),mins:{},bank:[]};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const iso=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)};
+const todayISO=()=>iso(new Date());
+const ALL=new URLSearchParams(location.search).has('all');
+function dayIndex(){if(!S.start)return 0;const a=new Date(S.start+'T00:00:00'),b=new Date(todayISO()+'T00:00:00');return Math.floor((b-a)/864e5)+1}
+const weekOf=n=>Math.floor((n-1)/7);
+let tab='game';
+
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1600)}
+function confetti(){const c=$('#cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=['#FF2D95','#7B2CFF','#F5C46B','#fff'];
+ const P=Array.from({length:120},()=>({x:innerWidth/2,y:innerHeight*.4,vx:(Math.random()-.5)*14,vy:Math.random()*-14-4,r:Math.random()*6+3,c:cols[Math.random()*4|0],a:Math.random()*6}));
+ let f=0;(function run(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.45;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/2,p.r,p.r*.6);x.restore()});if(++f<90)requestAnimationFrame(run);else x.clearRect(0,0,c.width,c.height)})()}
+
+function setTab(t){tab=t;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));render();scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+
+function startScreen(){$('#nav').classList.add('hide');
+ app.innerHTML=`<div class="start"><div class="cap">Игра · 15 минут в день</div><div class="logo">28</div>
+ <p class="lead">Каждый день открывается одна дверь. Внутри — задание для души и ход в материи. Через 28 дней оглянись.</p>
+ <div class="how"><div><b>1.</b> Завтрашнюю дверь не открыть заранее — это сюрприз.</div><div><b>2.</b> 15 минут внутри + 5 минут в материи.</div><div><b>3.</b> Пропустила — не догоняешь. Просто открываешь сегодняшнюю.</div><div><b>4.</b> На день 5 ставишь по одной цели на каждую сферу жизни.</div></div>
+ <div><div class="lbl">Дата старта</div><input type="date" id="sd" value="${todayISO()}"></div>
+ <button class="btn" id="go">Начать игру</button></div>`;
+ $('#go').onclick=()=>{S.start=$('#sd').value||todayISO();save();confetti();render()}}
+
+function gameScreen(){const di=dayIndex(),done=Object.keys(S.done).length;
+ const pct=Math.round(done/28*100);const t=todayISO();const m=S.mins[t]||[];
+ const goalsSet=S.goals.some(g=>g.mat);
+ let h=`<div class="hero"><div><div class="cap">${di<1?'Старт '+S.start.split('-').reverse().join('.'):di>28?'Игра пройдена':'Неделя '+(weekOf(Math.min(di,28))+1)+' · '+G.weeks[weekOf(Math.min(di,28))].t}</div><div class="big">${String(Math.max(0,Math.min(di,28))).padStart(2,'0')}<small>/28</small></div></div><div class="muted" style="text-align:right">открыто ${done}<br>из 28</div></div>
+ <div class="bar"><i style="width:${pct}%"></i></div>`;
+ if(goalsSet&&di>=1&&di<=28){h+=`<div class="card"><div class="k" style="color:var(--gold)">Минимумы сегодня · в материи</div><div class="mins">${G.spheres.map((s,i)=>S.goals[i].min?`<button class="chip ${m[i]?'on':''}" data-m="${i}">${s}</button>`:'').join('')}</div></div>`}
+ G.weeks.forEach((w,wi)=>{h+=`<div class="wk"><b>${w.n} · ${w.t}</b><span>${w.s}</span></div><div class="grid">`;
+  for(let k=1;k<=7;k++){const n=wi*7+k;const open=ALL||n<=di;const cls=['door',S.done[n]?'done':'',open?'open':'lock',n===di&&!S.done[n]?'today':''].join(' ');h+=`<div class="${cls}" data-d="${n}">${n}</div>`}
+  h+='</div>'});
+ app.innerHTML=h;
+ app.querySelectorAll('.door').forEach(d=>d.onclick=()=>{const n=+d.dataset.d;if(ALL||n<=dayIndex())openDay(n);else{const k=n-dayIndex();toast('Откроется через '+k+' '+(k==1?'день':k<5?'дня':'дней'))}});
+ app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const i=+b.dataset.m;S.mins[t]=S.mins[t]||[];S.mins[t][i]=!S.mins[t][i];save();b.classList.toggle('on');if(S.mins[t].filter(Boolean).length===S.goals.filter(g=>g.min).length)toast('Все минимумы ✓')})}
+
+function openDay(n){const d=G.days[n-1],w=G.weeks[weekOf(n)];$('#nav').classList.add('hide');
+ app.innerHTML=`<button class="back" id="bk">← все двери</button>
+ <div class="cap">Неделя ${w.n} · ${w.t}</div><div class="dn">${String(n).padStart(2,'0')}</div><h2>${d.t}</h2>
+ <div class="card in"><div class="k">Внутри · 15 минут</div><p>${d.in}</p><textarea id="ans" placeholder="${esc(d.q)}">${esc(S.ans[n])}</textarea></div>
+ ${d.goals?`<button class="btn ghost" id="tog">Открыть «Цели»</button>`:''}
+ <div class="card out"><div class="k">В материи · 5 минут</div><p>${d.out}</p></div>
+ <div class="check ${S.out[n]?'on':''}" id="oc"><i></i>Ход в материи сделан</div>
+ <div class="lbl">Доказательство дня</div><input type="text" id="ev" placeholder="Что сегодня изменилось, даже мелочь" value="${esc(S.ev[n])}">
+ <div style="height:16px"></div>
+ <button class="btn" id="dn">${S.done[n]?'Дверь закрыта ✓':'Готово — закрыть дверь'}</button>`;
+ scrollTo(0,0);
+ const keep=()=>{S.ans[n]=$('#ans').value;S.ev[n]=$('#ev').value;save()};
+ $('#ans').oninput=keep;$('#ev').oninput=keep;
+ $('#oc').onclick=()=>{S.out[n]=!S.out[n];save();$('#oc').classList.toggle('on')};
+ $('#bk').onclick=()=>{keep();render()};
+ if(d.goals)$('#tog').onclick=()=>{keep();setTab('goals')};
+ $('#dn').onclick=()=>{keep();if(!S.done[n]){S.done[n]=todayISO();if(S.ev[n])S.bank.unshift({d:n,t:S.ev[n]});save();confetti();toast(n===28?'Ты прошла игру!':d.week?'Неделя закрыта!':'День '+n+' ✓')}setTimeout(render,900)}}
+
+function goalsScreen(){let h=`<div class="cap">Одна цель на сферу · обязательная</div><h1 style="margin:6px 0 4px">Цели месяца</h1>
+ <p class="muted">В материи — то, что можно посчитать или сфотографировать. Внутри — кем я становлюсь. 4 шага по неделям и минимум на 2–5 минут в день.</p>`;
+ G.spheres.forEach((s,i)=>{const g=S.goals[i];h+=`<div class="g"><h3>${s}<span>${g.p||0}%</span></h3>
+  <input type="text" data-f="mat" data-i="${i}" placeholder="В материи: результат к дню 28" value="${esc(g.mat)}">
+  <input type="text" data-f="inn" data-i="${i}" placeholder="Внутри: кем я становлюсь" value="${esc(g.inn)}">
+  <div class="lbl">Шаги по неделям</div>${[0,1,2,3].map(k=>`<div class="st"><b class="${g.sd[k]?'on':''}" data-s="${i}-${k}">${k+1}</b><input type="text" data-step="${i}-${k}" placeholder="Неделя ${k+1}" value="${esc(g.steps[k])}"></div>`).join('')}
+  <div class="lbl">Минимум в день</div><input type="text" data-f="min" data-i="${i}" placeholder="2–5 минут, каждый день" value="${esc(g.min)}">
+  <div class="lbl">Прогресс</div><input type="range" min="0" max="100" step="5" value="${g.p||0}" data-p="${i}"></div>`});
+ app.innerHTML=h;
+ app.querySelectorAll('[data-f]').forEach(e=>e.oninput=()=>{S.goals[+e.dataset.i][e.dataset.f]=e.value;save()});
+ app.querySelectorAll('[data-step]').forEach(e=>e.oninput=()=>{const[i,k]=e.dataset.step.split('-').map(Number);S.goals[i].steps[k]=e.value;save()});
+ app.querySelectorAll('[data-s]').forEach(e=>e.onclick=()=>{const[i,k]=e.dataset.s.split('-').map(Number);S.goals[i].sd[k]=!S.goals[i].sd[k];save();e.classList.toggle('on');if(S.goals[i].sd[k])confetti()});
+ app.querySelectorAll('[data-p]').forEach(e=>e.oninput=()=>{const i=+e.dataset.p;S.goals[i].p=+e.value;save();e.closest('.g').querySelector('h3 span').textContent=e.value+'%'})}
+
+function bankScreen(){let h=`<div class="cap">Что появилось в материи</div><h1 style="margin:6px 0 4px">Копилка</h1>
+ <p class="muted">Деньги, вещи, сделанное, новые люди, закрытое. Всё, что можно потрогать.</p>
+ <div class="row" style="margin:14px 0"><input type="text" id="nb" placeholder="Что появилось?"><button class="btn" id="ab" style="width:auto;padding:12px 18px">+</button></div>`;
+ h+=S.bank.length?S.bank.map((b,i)=>`<div class="item"><em>день ${b.d||'—'}</em><div>${esc(b.t)}</div></div>`).join(''):'<p class="muted">Пока пусто. Первое доказательство появится скоро.</p>';
+ app.innerHTML=h;
+ $('#ab').onclick=()=>{const v=$('#nb').value.trim();if(!v)return;S.bank.unshift({d:Math.max(1,Math.min(dayIndex(),28)),t:v});save();confetti();render()}}
+
+function render(){if(!S.start)return startScreen();$('#nav').classList.remove('hide');
+ if(tab==='goals')goalsScreen();else if(tab==='bank')bankScreen();else gameScreen()}
+render();
+
+})();
+</script>
