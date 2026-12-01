@@ -7,3 +7,4 @@
 - Логика: `web/app.js`, вид: `web/index.html`
 - Данные хранятся в телефоне (localStorage).
 - Проверка всех дверей: открыть с `?all`.
+- Страница в Claude: `python3 build_artifact.py` → `artifact.html`

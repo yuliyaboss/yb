@@ -24,7 +24,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>setTab(b.datase
 function startScreen(){$('#nav').classList.add('hide');
  app.innerHTML=`<div class="start"><div class="cap">Игра · 15 минут в день</div><div class="logo">28</div>
  <p class="lead">Каждый день открывается одна дверь. Внутри — задание для души и ход в материи. Через 28 дней оглянись.</p>
- <div class="how"><div><b>1.</b> Завтрашнюю дверь не открыть заранее — это сюрприз.</div><div><b>2.</b> 15 минут внутри + 5 минут в материи.</div><div><b>3.</b> Пропустила — не догоняешь. Просто открываешь сегодняшнюю.</div><div><b>4.</b> На день 5 ставишь по одной цели на каждую сферу жизни.</div></div>
+ <div class="how"><div><b>Утро, 3 мин.</b> Стань ею: тело, «у меня уже есть», фраза вслух. Сначала состояние, потом действия.</div><div><b>Если — то.</b> Заранее решаешь, что сделаешь, когда захочется слиться.</div><div><b>Задание дня + ход в материи</b> до обеда. Сделала — празднуешь.</div><div><b>Вечер.</b> 3 победы дня и засыпаешь в кадре, где всё уже сбылось.</div><div><b>Завтрашнюю дверь не открыть.</b> Пропустила — не догоняешь, открываешь сегодняшнюю.</div></div>
  <div><div class="lbl">Дата старта</div><input type="date" id="sd" value="${todayISO()}"></div>
  <button class="btn" id="go">Начать игру</button></div>`;
  $('#go').onclick=()=>{S.start=$('#sd').value||todayISO();save();confetti();render()}}
@@ -43,25 +43,33 @@ function gameScreen(){const di=dayIndex(),done=Object.keys(S.done).length;
  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const i=+b.dataset.m;S.mins[t]=S.mins[t]||[];S.mins[t][i]=!S.mins[t][i];save();b.classList.toggle('on');if(S.mins[t].filter(Boolean).length===S.goals.filter(g=>g.min).length)toast('Все минимумы ✓')})}
 
 function openDay(n){const d=G.days[n-1],w=G.weeks[weekOf(n)];$('#nav').classList.add('hide');
+ S.mo=S.mo||{};S.it=S.it||{};S.wins=S.wins||{};S.sl=S.sl||{};const mo=S.mo[n]||[],wn=S.wins[n]||['','',''];
+ const iam=S.iam?esc(S.iam):'Я та, кто… (впиши во вкладке «Цели»)';
  app.innerHTML=`<button class="back" id="bk">← все двери</button>
  <div class="cap">Неделя ${w.n} · ${w.t}</div><div class="dn">${String(n).padStart(2,'0')}</div><h2>${d.t}</h2>
- <div class="card in"><div class="k">Внутри · 15 минут</div><p>${d.in}</p><textarea id="ans" placeholder="${esc(d.q)}">${esc(S.ans[n])}</textarea></div>
+ <div class="card"><div class="k" style="color:var(--fux)">Утро · стать · 3 минуты</div>
+  ${[['Тело','Дыхание 4·4·8 шесть раз или 30 прыжков. Сначала состояние, потом действия.'],['«У меня уже есть»','1 минута: проживи главную цель как случившуюся. Не «хочу», а «есть». Почувствуй в груди.'],['Фраза вслух',iam]].map((x,i)=>`<div class="check sm ${mo[i]?'on':''}" data-mo="${i}"><i></i><div><b>${x[0]}</b><small>${x[1]}</small></div></div>`).join('')}
+  <div class="lbl">Если сегодня… то я…</div><input type="text" id="it" placeholder="Если захочу отложить — то делаю первые 2 минуты" value="${esc(S.it[n])}"></div>
+ <div class="card in"><div class="k">Внутри · 10–15 минут</div><p>${d.in}</p><textarea id="ans" placeholder="${esc(d.q)}">${esc(S.ans[n])}</textarea></div>
  ${d.goals?`<button class="btn ghost" id="tog">Открыть «Цели»</button>`:''}
- <div class="card out"><div class="k">В материи · 5 минут</div><p>${d.out}</p></div>
- <div class="check ${S.out[n]?'on':''}" id="oc"><i></i>Ход в материи сделан</div>
- <div class="lbl">Доказательство дня</div><input type="text" id="ev" placeholder="Что сегодня изменилось, даже мелочь" value="${esc(S.ev[n])}">
- <div style="height:16px"></div>
+ <div class="card out"><div class="k">В материи · 5 минут · до обеда</div><p>${d.out}</p></div>
+ <div class="check ${S.out[n]?'on':''}" id="oc"><i></i>Ход сделан — и я это отпраздновала</div>
+ <div class="card"><div class="k" style="color:var(--gold)">Вечер · 3 победы дня</div><p class="muted" style="margin-bottom:6px">Смотри назад, а не на разрыв до цели. Даже крошечные.</p>
+  ${[0,1,2].map(i=>`<input type="text" data-w="${i}" placeholder="Победа ${i+1}" value="${esc(wn[i])}" style="margin:4px 0">`).join('')}
+  <div class="check sm ${S.sl[n]?'on':''}" id="sl" style="margin-bottom:0"><i></i><div><b>Засыпаю в кадре</b><small>Последняя мысль дня — сцена, где всё уже сбылось.</small></div></div></div>
  <button class="btn" id="dn">${S.done[n]?'Дверь закрыта ✓':'Готово — закрыть дверь'}</button>`;
  scrollTo(0,0);
- const keep=()=>{S.ans[n]=$('#ans').value;S.ev[n]=$('#ev').value;save()};
- $('#ans').oninput=keep;$('#ev').oninput=keep;
- $('#oc').onclick=()=>{S.out[n]=!S.out[n];save();$('#oc').classList.toggle('on')};
+ const keep=()=>{S.ans[n]=$('#ans').value;S.it[n]=$('#it').value;S.wins[n]=[...app.querySelectorAll('[data-w]')].map(e=>e.value);save()};
+ app.querySelectorAll('input,textarea').forEach(e=>e.oninput=keep);
+ app.querySelectorAll('[data-mo]').forEach(e=>e.onclick=()=>{const i=+e.dataset.mo;S.mo[n]=S.mo[n]||[];S.mo[n][i]=!S.mo[n][i];save();e.classList.toggle('on')});
+ $('#sl').onclick=()=>{S.sl[n]=!S.sl[n];save();$('#sl').classList.toggle('on')};
+ $('#oc').onclick=()=>{S.out[n]=!S.out[n];save();$('#oc').classList.toggle('on');if(S.out[n]){confetti();toast('Да! Я это сделала')}};
  $('#bk').onclick=()=>{keep();render()};
  if(d.goals)$('#tog').onclick=()=>{keep();setTab('goals')};
- $('#dn').onclick=()=>{keep();if(!S.done[n]){S.done[n]=todayISO();if(S.ev[n])S.bank.unshift({d:n,t:S.ev[n]});save();confetti();toast(n===28?'Ты прошла игру!':d.week?'Неделя закрыта!':'День '+n+' ✓')}setTimeout(render,900)}}
+ $('#dn').onclick=()=>{keep();if(!S.done[n]){S.done[n]=todayISO();(S.wins[n]||[]).filter(Boolean).forEach(t=>S.bank.unshift({d:n,t}));save();confetti();toast(n===28?'Ты прошла игру!':d.week?'Неделя закрыта!':'День '+n+' ✓')}setTimeout(render,900)}}
 
 function goalsScreen(){let h=`<div class="cap">Одна цель на сферу · обязательная</div><h1 style="margin:6px 0 4px">Цели месяца</h1>
- <p class="muted">В материи — то, что можно посчитать или сфотографировать. Внутри — кем я становлюсь. 4 шага по неделям и минимум на 2–5 минут в день.</p>`;
+ <p class="muted">В материи — то, что можно посчитать или сфотографировать. Внутри — кем я становлюсь. 4 шага по неделям и минимум на 2–5 минут в день.</p><div class="g"><h3>Моя фраза</h3><input type="text" id="iam" placeholder="Я та, кто… (в настоящем времени)" value="${esc(S.iam)}"><p class="muted" style="margin-top:6px">Говоришь вслух каждое утро. Привычки держатся на том, кем ты себя считаешь.</p></div>`;
  G.spheres.forEach((s,i)=>{const g=S.goals[i];h+=`<div class="g"><h3>${s}<span>${g.p||0}%</span></h3>
   <input type="text" data-f="mat" data-i="${i}" placeholder="В материи: результат к дню 28" value="${esc(g.mat)}">
   <input type="text" data-f="inn" data-i="${i}" placeholder="Внутри: кем я становлюсь" value="${esc(g.inn)}">
@@ -69,6 +77,7 @@ function goalsScreen(){let h=`<div class="cap">Одна цель на сферу
   <div class="lbl">Минимум в день</div><input type="text" data-f="min" data-i="${i}" placeholder="2–5 минут, каждый день" value="${esc(g.min)}">
   <div class="lbl">Прогресс</div><input type="range" min="0" max="100" step="5" value="${g.p||0}" data-p="${i}"></div>`});
  app.innerHTML=h;
+ $('#iam').oninput=e=>{S.iam=e.target.value;save()};
  app.querySelectorAll('[data-f]').forEach(e=>e.oninput=()=>{S.goals[+e.dataset.i][e.dataset.f]=e.value;save()});
  app.querySelectorAll('[data-step]').forEach(e=>e.oninput=()=>{const[i,k]=e.dataset.step.split('-').map(Number);S.goals[i].steps[k]=e.value;save()});
  app.querySelectorAll('[data-s]').forEach(e=>e.onclick=()=>{const[i,k]=e.dataset.s.split('-').map(Number);S.goals[i].sd[k]=!S.goals[i].sd[k];save();e.classList.toggle('on');if(S.goals[i].sd[k])confetti()});
