@@ -3,8 +3,7 @@ import re
 h=open('web/index.html').read()
 style=re.search(r'<style>(.*?)</style>',h,re.S).group(1)
 body=re.search(r'<body>(.*?)<script src',h,re.S).group(1)
-style=style.replace(":root{",":root{color-scheme:dark;",1)
-style=style.replace("body{padding:env(safe-area-inset-top) 0 calc(76px + env(safe-area-inset-bottom))}","body{padding-block:0 calc(76px + env(safe-area-inset-bottom,0px));padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}")
+style=style.replace("padding:env(safe-area-inset-top) 0 calc(80px + env(safe-area-inset-bottom))}","padding-block:0 calc(80px + env(safe-area-inset-bottom,0px));padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}")
 style=style.replace(".wrap{max-width:520px;margin:0 auto;padding:18px 16px}",".wrap{max-width:520px;margin:0 auto;padding-block:18px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}")
 style=style.replace("nav{position:fixed;left:0;right:0;bottom:0;","nav{position:fixed;left:0;right:0;bottom:0;padding-left:max(8px,env(safe-area-inset-left,0px))!important;padding-right:max(8px,env(safe-area-inset-right,0px))!important;")
 style+="\n.door:focus-visible,.btn:focus-visible,.chip:focus-visible,nav button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}\n@media (prefers-reduced-motion:reduce){.door.today{animation:none}}"
