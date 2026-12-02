@@ -359,7 +359,7 @@ function openDay(n){const d=G.days[n-1],L=G.levels[lvlOf(n)];$('#nav').classList
  <div class="card" style="--c:var(--coral)"><div class="k" style="color:var(--coral)">Шаг 1 · Настройся · 3 минуты${S.anchor?` · ${esc(S.anchor)}`:''}</div>
   ${[['Проснись телом','Посчитай 5-4-3-2-1 и вставай. Сделай 6 спокойных вдохов: вдох на 4 счёта, пауза на 4, выдох на 8. Постой 2 минуты у окна или выйди на улицу. Телефон пока не бери.'],['Почувствуй любовь','Положи руку на сердце и скажи: «Я любимая дочь Бога. Я готова принимать любовь». Поблагодари за свою главную цель так, будто она уже сбылась.'],['Улыбнись себе в зеркале','Посмотри себе в глаза и скажи: «Какая же я охуенная». Улыбнись себе, как лучшей подруге. '+iam]].map((x,i)=>`<div class="check sm ${mo[i]?'on':''}" data-mo="${i}" role="button" tabindex="0"><i></i><div><b>${x[0]}</b><small>${x[1]}</small></div></div>`).join('')}
   <div class="lbl">Самое важное сегодня</div><input type="text" id="one" placeholder="Одно дело, после которого всё остальное станет проще" value="${esc(S.one[n])}">
-  <div class="lbl">Если захочется всё бросить, я…</div><input type="text" id="it" placeholder="Например: посчитаю 5-4-3-2-1 и сделаю первые 2 минуты" value="${esc(S.it[n])}"></div>
+  <div class="lbl">План на момент, когда захочется отложить</div><p class="muted" style="margin-bottom:6px">Реши заранее, что ты сделаешь, если захочется сбежать. Тогда в этот момент не придётся уговаривать себя — просто делаешь то, что решила утром.</p><input type="text" id="it" placeholder="Когда захочу отложить, я сразу…" value="${esc(S.it[n])}"><div class="mins">${['поставлю таймер на 2 минуты и начну','сделаю самую лёгкую часть','сделаю 6 вдохов и спрошу себя, чего я боюсь'].map(x=>`<button class="chip" data-itx="${x}">${x}</button>`).join('')}</div></div>
  <div class="card in" style="--c:${L.c}"><div class="k" style="color:${L.c}">Шаг 2 · Задание дня · 10–15 минут</div><p>${d.in}</p>${d.final?finalBlock():''}<textarea id="ans" placeholder="${esc(d.q)}">${esc(S.ans[n])}</textarea></div>
  ${d.goals?`<button class="btn ghost" id="tog">Перейти во вкладку «Цели»</button>`:''}
  <div class="card out"><div class="k" style="color:var(--mint)">Шаг 3 · Дело дня · 5 минут</div><p>${d.out}</p><p class="muted" style="margin-top:6px">Сделай его до обеда, пока держится утренний настрой.</p></div>
@@ -373,6 +373,7 @@ function openDay(n){const d=G.days[n-1],L=G.levels[lvlOf(n)];$('#nav').classList
  scrollTo(0,0);
  const keep=()=>{S.money[n]={o:$('#mo-o').value,m:$('#mo-m').value};S.ans[n]=$('#ans').value;S.it[n]=$('#it').value;S.one[n]=$('#one').value;S.wins[n]=[...app.querySelectorAll('[data-w]')].map(e=>e.value);save()};
  app.querySelectorAll('input[type=text],input[type=number],textarea').forEach(e=>e.addEventListener('input',keep));
+ app.querySelectorAll('[data-itx]').forEach(c=>c.onclick=()=>{$('#it').value='Когда захочу отложить, я сразу '+c.dataset.itx;keep();toast('План записан')});
  const tog=(el,fn)=>{el.onclick=fn;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}}};
  app.querySelectorAll('[data-mo]').forEach(e=>tog(e,()=>{const i=+e.dataset.mo;S.mo[n]=S.mo[n]||[];S.mo[n][i]=!S.mo[n][i];save();e.classList.toggle('on')}));
  app.querySelectorAll('[data-ev]').forEach(e=>tog(e,()=>{const k=e.dataset.ev;S[k][n]=!S[k][n];save();e.classList.toggle('on')}));
