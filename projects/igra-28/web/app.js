@@ -3,7 +3,7 @@ const G=window.GAME, KEY='igra28';
 const $=s=>document.querySelector(s), app=$('#app');
 const blankGoals=()=>G.spheres.map(()=>({mat:'',inn:'',min:'',steps:['','','',''],sd:[0,0,0,0],p:0}));
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-S=Object.assign({start:null,name:'',anchor:'',A:{},B:{},done:{},ans:{},out:{},goals:blankGoals(),mins:{},bank:[],mo:{},it:{},wins:{},sl:{},ch:{},one:{},bed:{},frames:{},safe:false,iam:'',money:{}},S||{});
+S=Object.assign({start:null,name:'',anchor:'',A:{},B:{},done:{},ans:{},out:{},goals:blankGoals(),mins:{},bank:[],mo:{},it:{},wins:{},sl:{},ch:{},one:{},bed:{},frames:{},safe:false,iam:'',money:{},joy:{}},S||{});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const iso=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)};
@@ -50,7 +50,7 @@ function gameScreen(){const di=dayIndex(),done=Object.keys(S.done).length,lv=lvl
   const missY=!S.done[di-1],missTwo=missY&&di>=3&&!S.done[di-2];
   h+=missY?`<div class="warn ${missTwo?'hard':''}"><b>${missTwo?'Два дня мимо. Сегодня возвращаемся.':'Вчера дверь не закрыта.'}</b>Не догоняй. Закрой сегодняшнюю, хотя бы минимальный день — 2 минуты. Два пропуска подряд не делаем.</div>`:`<div class="streak">🔥 Серия: <b>${st}</b> ${st%10==1&&st!==11?'день':st%10>=2&&st%10<=4&&(st<12||st>14)?'дня':'дней'} подряд</div>`}
  h+=`<div class="card stats"><div class="k" style="color:var(--sun)">Персонаж</div>${G.stats.map(s=>{const p=statPct(s.k);return `<div class="st"><span>${s.n}</span><div class="sb"><i style="width:${Math.max(p,3)}%;background:${s.c}"></i></div><em>${p}%</em></div>`}).join('')}</div>`;
- {const {o,m}=mTot();h+=`<div class="card money"><div class="k" style="color:var(--pink)">Деньги игры</div><div class="mt"><div><b>${fmt(o)}</b><span>предложений</span></div><div><b>${fmt(m)}</b><span>пришло, zł</span></div></div></div>`}
+ {const {o,m}=mTot();h+=`<div class="card money"><div class="k" style="color:var(--pink)">Поток · обмен</div><div class="mt"><div><b>${fmt(o)}</b><span>раз поделилась своим</span></div><div><b>${fmt(m)}</b><span>пришло, zł</span></div></div><p class="muted" style="margin-top:8px">Деньги — следствие радости и дара, а не гонка.</p></div>`}
  if(di>=1&&di<=28)h+=`<div class="card"><div class="k" style="color:var(--mint)">Минимумы сегодня · в материи</div><div class="mins">${S.goals.some(g=>g.min)?'':'<span class="muted">Впиши минимум в день во вкладке «Цели» — здесь появятся кнопки.</span>'}${G.spheres.map((s,i)=>S.goals[i].min?`<button class="chip ${m[i]?'on':''}" data-m="${i}">${s}</button>`:'').join('')}</div></div>`;
  const inv=G.days.map((d,i)=>d.item&&S.done[i+1]?{n:d.item,d:i+1}:null).filter(Boolean);
  if(inv.length)h+=`<div class="card"><div class="k" style="color:var(--sky)">Инвентарь</div><div class="inv">${inv.map(x=>`<button class="it" data-od="${x.d}">✦ ${esc(x.n)}</button>`).join('')}</div></div>`;
@@ -80,8 +80,8 @@ function openDay(n){const d=G.days[n-1],L=G.levels[lvlOf(n)];$('#nav').classList
  <div class="check ${S.out[n]?'on':''}" id="oc" role="button" tabindex="0"><i></i>Ход сделан — и я это отпраздновала</div>
  <div class="card"><div class="k" style="color:var(--sun)">Вечер · 3 победы дня</div><p class="muted" style="margin-bottom:6px">Смотри назад, а не на разрыв до цели. Одна — про изобилие, которое ты сегодня заметила.</p>
   ${[0,1,2].map(i=>`<input type="text" data-w="${i}" placeholder="Победа ${i+1}" value="${esc(wn[i])}" style="margin:4px 0">`).join('')}
-  <div class="lbl">Деньги дня</div><div class="mrow"><label>Предложений<input type="number" inputmode="numeric" min="0" id="mo-o" value="${esc((S.money[n]||{}).o)}" placeholder="0"></label><label>Пришло, zł<input type="number" inputmode="decimal" min="0" id="mo-m" value="${esc((S.money[n]||{}).m)}" placeholder="0"></label></div>
-  ${[['ch','«Измени!»','Ловила старую себя и возвращалась в новую.'],['bed','Легла до 23:00','Сон — топливо для всего остального.'],['sl','Засыпаю в кадре','Последняя мысль дня — сцена, где всё уже сбылось.']].map(x=>`<div class="check sm ${S[x[0]][n]?'on':''}" data-ev="${x[0]}" role="button" tabindex="0"><i></i><div><b>${x[1]}</b><small>${x[2]}</small></div></div>`).join('')}</div>
+  <div class="lbl">Обмен дня</div><div class="mrow"><label>Поделилась своим<input type="number" inputmode="numeric" min="0" id="mo-o" value="${esc((S.money[n]||{}).o)}" placeholder="0"></label><label>Пришло, zł · подарки тоже<input type="number" inputmode="decimal" min="0" id="mo-m" value="${esc((S.money[n]||{}).m)}" placeholder="0"></label></div>
+  ${[['joy','Без надрыва','Сегодня я делала из радости, не предавая себя.'],['ch','«Измени!»','Ловила старую себя и возвращалась в новую.'],['bed','Легла до 23:00','Сон — топливо для всего остального.'],['sl','Засыпаю в кадре','Последняя мысль дня — сцена, где всё уже сбылось.']].map(x=>`<div class="check sm ${S[x[0]][n]?'on':''}" data-ev="${x[0]}" role="button" tabindex="0"><i></i><div><b>${x[1]}</b><small>${x[2]}</small></div></div>`).join('')}</div>
  <button class="btn" id="dn">${S.done[n]?'Дверь закрыта ✓':d.key?'Закрыть дверь и забрать ключ':'Готово — закрыть дверь'}</button>
  ${S.done[n]?'':`<button class="btn ghost" id="mn" style="margin-top:10px">Нет сил — минимальный день</button><p class="muted" style="text-align:center;margin-top:6px">Минимум: 6 вдохов 4·4·8 и одна победа. Засчитывается. Ты остаёшься в игре.</p>`}`;
  scrollTo(0,0);
@@ -106,14 +106,14 @@ function safeHtml(){const rows=G.stats.map(s=>{const a=S.A[s.k]||0,b=S.B[s.k]||0
  const inv=G.days.map((d,i)=>d.item&&S.done[i+1]?d.item:null).filter(Boolean);
  return `<div class="safe"><div class="k" style="color:var(--sun)">🔓 Сейф открыт</div><p class="lead" style="font-size:16px">${G.password.join('. ')}.</p>${rows}
  <div class="lbl">Мои артефакты</div><div class="inv">${inv.map(x=>`<span class="it">✦ ${esc(x)}</span>`).join('')||'<span class="muted">—</span>'}</div>
- <div class="lbl">Деньги за игру</div><div class="bigsm">${fmt(mTot().m)} zł</div><p class="muted">предложений: ${fmt(mTot().o)}</p><div class="lbl">Доказательств в копилке</div><div class="bigsm">${S.bank.length}</div></div>`}
+ <div class="lbl">Дней в радости, без надрыва</div><div class="bigsm">${Object.values(S.joy).filter(Boolean).length}</div><div class="lbl">Пришло за игру</div><div class="bigsm">${fmt(mTot().m)} zł</div><p class="muted">поделилась своим: ${fmt(mTot().o)} раз</p><div class="lbl">Доказательств в копилке</div><div class="bigsm">${S.bank.length}</div></div>`}
 function bindFinal(){bindSliders(S.B,'b');$('#pwb').onclick=()=>{const v=$('#pw').value.toUpperCase().replace(/Ё/g,'Е');const ok=['ЛЮБИМА','ЗНАЮ','СВОБОДНА','ДЕЙСТВУЮ'].every(w=>v.includes(w));
  if(!ok){toast('Не тот пароль. Посмотри ключи на главном экране');return}if(keysGot()<4){toast('Собраны не все ключи: '+keysGot()+' из 4')}S.safe=true;save();$('#safe').innerHTML=safeHtml();confetti()}}
 
 // ---------- путь: схема игры ----------
 function pathScreen(){const A=S.A;
  let h=`<div class="cap">Почему в таком порядке</div><h1 style="margin:6px 0 4px">Путь игры</h1>
- <p class="muted">Каждый уровень — топливо для следующего. Без опоры не слышно истинного. Без истинного цели чужие. Без расчистки нет энергии. Без всего этого действие идёт через надрыв.</p>
+ <p class="muted">Каждый уровень — топливо для следующего. Без опоры не слышно истинного. Без истинного цели чужие. Без расчистки нет энергии. Без всего этого действие идёт через надрыв. Деньги здесь — следствие: опора, свой дар и радость превращаются в обмен. Если где-то начинается гонка — возвращайся на уровень 1.</p>
  <div class="ab-wrap"><div class="pt"><b>Точка А</b>${G.stats.map(s=>`<span><i style="background:${s.c}"></i>${s.n}: ${A[s.k]||'—'}</span>`).join('')}</div></div>`;
  G.levels.forEach((L,i)=>{const got=S.done[[7,14,21,27][i]];h+=`<div class="pl" style="--c:${L.c}"><div class="plh"><em>${L.n}</em><div><b>${L.t}</b><small>${L.img} · дни ${i*7+1}–${i*7+7}</small></div><span>${got?'🔑':'🔒'} ${got?L.key:'ключ '+L.n}</span></div>
   <p><b>Зачем.</b> ${L.why}</p><p class="tale">${L.tale}</p><p><b>Что получишь.</b> ${L.gets}</p></div>${i<3?'<div class="arrow">↓</div>':''}`});
