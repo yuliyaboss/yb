@@ -3,7 +3,7 @@ const G=window.GAME, KEY='igra28';
 const $=s=>document.querySelector(s), app=$('#app');
 const blankGoals=()=>G.spheres.map(()=>({mat:'',inn:'',min:'',steps:['','','',''],sd:[0,0,0,0],p:0}));
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-S=Object.assign({start:null,name:'',anchor:'',A:{},B:{},done:{},ans:{},out:{},goals:blankGoals(),mins:{},bank:[],mo:{},it:{},wins:{},sl:{},ch:{},one:{},bed:{},frames:{},safe:false,iam:''},S||{});
+S=Object.assign({start:null,name:'',anchor:'',A:{},B:{},done:{},ans:{},out:{},goals:blankGoals(),mins:{},bank:[],mo:{},it:{},wins:{},sl:{},ch:{},one:{},bed:{},frames:{},safe:false,iam:'',money:{}},S||{});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const iso=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)};
@@ -11,6 +11,8 @@ const todayISO=()=>iso(new Date());
 let ALL=false;try{ALL=new URLSearchParams(location.search).has('all')}catch(e){}
 function dayIndex(){if(!S.start)return 0;const a=new Date(S.start+'T00:00:00'),b=new Date(todayISO()+'T00:00:00');return Math.floor((b-a)/864e5)+1}
 const lvlOf=n=>Math.floor((n-1)/7);
+const mTot=()=>{let o=0,m=0;Object.values(S.money||{}).forEach(x=>{o+=+x.o||0;m+=+x.m||0});return {o,m}};
+const fmt=n=>Math.round(n).toLocaleString('ru-RU');
 const keysGot=()=>G.days.map((d,i)=>d.key&&S.done[i+1]?1:0).filter(Boolean).length;
 let tab='game';
 
@@ -40,7 +42,7 @@ function startScreen(){$('#nav').classList.add('hide');
  $('#go').onclick=()=>{S.start=$('#sd').value||todayISO();S.name=$('#nm').value.trim();S.anchor=$('#an').value.trim();save();confetti();render()}}
 
 // ---------- главный экран ----------
-function statPct(k){const t=G.days.filter(d=>d.s.includes(k));const d=t.filter(x=>S.done[G.days.indexOf(x)+1]).length;return Math.round(d/t.length*100)}
+function statPct(k){const t=G.days.filter(d=>d.s.includes(k));const d=t.filter(x=>S.done[G.days.indexOf(x)+1]).length;const p=d/t.length*100;if(k!=='abund')return Math.round(p);const {o,m}=mTot();const real=Math.min(100,o/28*60+(m>0?40:0));return Math.round((p+real)/2)}
 function gameScreen(){const di=dayIndex(),done=Object.keys(S.done).length,lv=lvlOf(Math.max(1,Math.min(di,28)));const t=todayISO();const m=S.mins[t]||[];
  let h=`<div class="hero"><div><div class="cap" style="color:${G.levels[lv].c}">${di<1?'Старт '+S.start.split('-').reverse().join('.'):di>28?'Игра пройдена':'Уровень '+(lv+1)+' · '+G.levels[lv].t}</div><div class="big">${String(Math.max(0,Math.min(di,28))).padStart(2,'0')}<small>/28</small></div>${S.name?`<div class="who">${esc(S.name)}</div>`:''}</div>
  <div class="keys">${G.password.map((k,i)=>{const got=S.done[[7,14,21,27][i]];return `<div class="kk ${got?'got':''}" style="--c:${G.levels[i].c}" title="${got?k:'Ключ '+(i+1)}"><span>${got?'🔑':'🔒'}</span></div>`}).join('')}</div></div>`;
@@ -48,6 +50,7 @@ function gameScreen(){const di=dayIndex(),done=Object.keys(S.done).length,lv=lvl
   const missY=!S.done[di-1],missTwo=missY&&di>=3&&!S.done[di-2];
   h+=missY?`<div class="warn ${missTwo?'hard':''}"><b>${missTwo?'Два дня мимо. Сегодня возвращаемся.':'Вчера дверь не закрыта.'}</b>Не догоняй. Закрой сегодняшнюю, хотя бы минимальный день — 2 минуты. Два пропуска подряд не делаем.</div>`:`<div class="streak">🔥 Серия: <b>${st}</b> ${st%10==1&&st!==11?'день':st%10>=2&&st%10<=4&&(st<12||st>14)?'дня':'дней'} подряд</div>`}
  h+=`<div class="card stats"><div class="k" style="color:var(--sun)">Персонаж</div>${G.stats.map(s=>{const p=statPct(s.k);return `<div class="st"><span>${s.n}</span><div class="sb"><i style="width:${Math.max(p,3)}%;background:${s.c}"></i></div><em>${p}%</em></div>`}).join('')}</div>`;
+ {const {o,m}=mTot();h+=`<div class="card money"><div class="k" style="color:var(--pink)">Деньги игры</div><div class="mt"><div><b>${fmt(o)}</b><span>предложений</span></div><div><b>${fmt(m)}</b><span>пришло, zł</span></div></div></div>`}
  if(di>=1&&di<=28)h+=`<div class="card"><div class="k" style="color:var(--mint)">Минимумы сегодня · в материи</div><div class="mins">${S.goals.some(g=>g.min)?'':'<span class="muted">Впиши минимум в день во вкладке «Цели» — здесь появятся кнопки.</span>'}${G.spheres.map((s,i)=>S.goals[i].min?`<button class="chip ${m[i]?'on':''}" data-m="${i}">${s}</button>`:'').join('')}</div></div>`;
  const inv=G.days.map((d,i)=>d.item&&S.done[i+1]?{n:d.item,d:i+1}:null).filter(Boolean);
  if(inv.length)h+=`<div class="card"><div class="k" style="color:var(--sky)">Инвентарь</div><div class="inv">${inv.map(x=>`<button class="it" data-od="${x.d}">✦ ${esc(x.n)}</button>`).join('')}</div></div>`;
@@ -77,12 +80,13 @@ function openDay(n){const d=G.days[n-1],L=G.levels[lvlOf(n)];$('#nav').classList
  <div class="check ${S.out[n]?'on':''}" id="oc" role="button" tabindex="0"><i></i>Ход сделан — и я это отпраздновала</div>
  <div class="card"><div class="k" style="color:var(--sun)">Вечер · 3 победы дня</div><p class="muted" style="margin-bottom:6px">Смотри назад, а не на разрыв до цели. Одна — про изобилие, которое ты сегодня заметила.</p>
   ${[0,1,2].map(i=>`<input type="text" data-w="${i}" placeholder="Победа ${i+1}" value="${esc(wn[i])}" style="margin:4px 0">`).join('')}
+  <div class="lbl">Деньги дня</div><div class="mrow"><label>Предложений<input type="number" inputmode="numeric" min="0" id="mo-o" value="${esc((S.money[n]||{}).o)}" placeholder="0"></label><label>Пришло, zł<input type="number" inputmode="decimal" min="0" id="mo-m" value="${esc((S.money[n]||{}).m)}" placeholder="0"></label></div>
   ${[['ch','«Измени!»','Ловила старую себя и возвращалась в новую.'],['bed','Легла до 23:00','Сон — топливо для всего остального.'],['sl','Засыпаю в кадре','Последняя мысль дня — сцена, где всё уже сбылось.']].map(x=>`<div class="check sm ${S[x[0]][n]?'on':''}" data-ev="${x[0]}" role="button" tabindex="0"><i></i><div><b>${x[1]}</b><small>${x[2]}</small></div></div>`).join('')}</div>
  <button class="btn" id="dn">${S.done[n]?'Дверь закрыта ✓':d.key?'Закрыть дверь и забрать ключ':'Готово — закрыть дверь'}</button>
  ${S.done[n]?'':`<button class="btn ghost" id="mn" style="margin-top:10px">Нет сил — минимальный день</button><p class="muted" style="text-align:center;margin-top:6px">Минимум: 6 вдохов 4·4·8 и одна победа. Засчитывается. Ты остаёшься в игре.</p>`}`;
  scrollTo(0,0);
- const keep=()=>{S.ans[n]=$('#ans').value;S.it[n]=$('#it').value;S.one[n]=$('#one').value;S.wins[n]=[...app.querySelectorAll('[data-w]')].map(e=>e.value);save()};
- app.querySelectorAll('input[type=text],textarea').forEach(e=>e.addEventListener('input',keep));
+ const keep=()=>{S.money[n]={o:$('#mo-o').value,m:$('#mo-m').value};S.ans[n]=$('#ans').value;S.it[n]=$('#it').value;S.one[n]=$('#one').value;S.wins[n]=[...app.querySelectorAll('[data-w]')].map(e=>e.value);save()};
+ app.querySelectorAll('input[type=text],input[type=number],textarea').forEach(e=>e.addEventListener('input',keep));
  const tog=(el,fn)=>{el.onclick=fn;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}}};
  app.querySelectorAll('[data-mo]').forEach(e=>tog(e,()=>{const i=+e.dataset.mo;S.mo[n]=S.mo[n]||[];S.mo[n][i]=!S.mo[n][i];save();e.classList.toggle('on')}));
  app.querySelectorAll('[data-ev]').forEach(e=>tog(e,()=>{const k=e.dataset.ev;S[k][n]=!S[k][n];save();e.classList.toggle('on')}));
@@ -102,7 +106,7 @@ function safeHtml(){const rows=G.stats.map(s=>{const a=S.A[s.k]||0,b=S.B[s.k]||0
  const inv=G.days.map((d,i)=>d.item&&S.done[i+1]?d.item:null).filter(Boolean);
  return `<div class="safe"><div class="k" style="color:var(--sun)">🔓 Сейф открыт</div><p class="lead" style="font-size:16px">${G.password.join('. ')}.</p>${rows}
  <div class="lbl">Мои артефакты</div><div class="inv">${inv.map(x=>`<span class="it">✦ ${esc(x)}</span>`).join('')||'<span class="muted">—</span>'}</div>
- <div class="lbl">Доказательств в копилке</div><div class="bigsm">${S.bank.length}</div></div>`}
+ <div class="lbl">Деньги за игру</div><div class="bigsm">${fmt(mTot().m)} zł</div><p class="muted">предложений: ${fmt(mTot().o)}</p><div class="lbl">Доказательств в копилке</div><div class="bigsm">${S.bank.length}</div></div>`}
 function bindFinal(){bindSliders(S.B,'b');$('#pwb').onclick=()=>{const v=$('#pw').value.toUpperCase().replace(/Ё/g,'Е');const ok=['ЛЮБИМА','ЗНАЮ','СВОБОДНА','ДЕЙСТВУЮ'].every(w=>v.includes(w));
  if(!ok){toast('Не тот пароль. Посмотри ключи на главном экране');return}if(keysGot()<4){toast('Собраны не все ключи: '+keysGot()+' из 4')}S.safe=true;save();$('#safe').innerHTML=safeHtml();confetti()}}
 
