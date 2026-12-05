@@ -4,7 +4,18 @@ const $=s=>document.querySelector(s), app=$('#app');
 const blankGoals=()=>G.spheres.map(()=>({mat:'',inn:'',min:'',steps:['','','',''],sd:[0,0,0,0],p:0}));
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 S=Object.assign({start:null,name:'',anchor:'',A:{},B:{},done:{},ans:{},out:{},goals:blankGoals(),mins:{},bank:[],mo:{},it:{},wins:{},sl:{},ch:{},one:{},bed:{},frames:{},safe:false,iam:'',money:{},joy:{},cur:'zł'},S||{});
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let saveOK=true;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));saveOK=true}catch(e){saveOK=false;if(!save.w){save.w=1;setTimeout(()=>toast('Записи не сохраняются в этом браузере. Сохрани копию во вкладке «Копилка»'),300)}}};
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+const UA=navigator.userAgent||'';
+const INAPP=/Instagram|FBAN|FBAV|FB_IAB|Telegram|TelegramBot|Line\/|MicroMessenger|TikTok|Snapchat|wv\)/i.test(UA);
+const STANDALONE=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+const CLAUDE=location.hostname.endsWith('claude.ai')||location.hostname.endsWith('claudeusercontent.com');
+function warnBox(){
+ if(CLAUDE)return '';
+ if(INAPP)return `<div class="warn hard"><b>Открой игру в Safari или Chrome</b>Сейчас она открыта внутри Instagram или Telegram. Такой браузер может стереть твои записи. Нажми ⋯ или «Поделиться» → «Открыть в браузере», а там поставь игру на экран телефона.</div>`;
+ if(!STANDALONE)return `<div class="warn"><b>Поставь игру на экран телефона</b>Открывай её всегда с иконки — тогда записи надёжно хранятся. iPhone: Safari → «Поделиться» → «На экран Домой». Android: меню ⋮ → «Добавить на главный экран». Важно: на iPhone игра с иконки и игра в Safari хранят записи отдельно — выбери одно место.</div>`;
+ return ''}
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const iso=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)};
 const todayISO=()=>iso(new Date());
@@ -34,7 +45,7 @@ function bindSliders(obj,pre){app.querySelectorAll(`[data-${pre}]`).forEach(e=>{
 // ---------- старт: рождение персонажа ----------
 function startScreen(){$('#nav').classList.add('hide');
  app.innerHTML=`<div class="start"><div class="cap">Игра · 28 дней · 4 уровня</div><div class="logo">28</div>
- <p class="lead">${G.story}</p>
+ ${warnBox()}<p class="lead">${G.story}</p>
  <div class="keys big">${G.password.map((k,i)=>`<div class="kk" style="--c:${G.levels[i].c}"><span>🔒</span><small>Ключ ${i+1}</small></div>`).join('')}</div>
  <div class="card"><div class="k" style="color:var(--sun)">Создай персонажа</div>
   <div class="lbl">Как тебя зовут в игре</div><input type="text" id="nm" placeholder="Например, Julienne">
@@ -42,8 +53,9 @@ function startScreen(){$('#nav').classList.add('hide');
   <div class="lbl">В какой валюте считать деньги</div>${curPick()}
   <div class="lbl">Когда начинаешь</div><input type="date" id="sd" value="${todayISO()}"></div>
  <div class="card"><div class="k" style="color:var(--coral)">Где ты сейчас · точка А</div><p class="muted">Оцени честно, от 1 до 10. В последний день оценишь ещё раз и увидишь разницу.</p>${sliders(S.A,'a')}</div>
- <button class="btn" id="go">Начать игру</button></div>`;
- bindSliders(S.A,'a');bindCur();
+ <button class="btn" id="go">Начать игру</button>
+ <label class="btn ghost up">У меня есть копия — восстановить<input type="file" accept=".json,application/json,text/plain" id="bkLoad" hidden></label><button id="bkSave" hidden></button></div>`;
+ bindSliders(S.A,'a');bindCur();bindBackup();
  $('#go').onclick=()=>{S.start=$('#sd').value||todayISO();S.name=$('#nm').value.trim();S.anchor=$('#an').value.trim();save();confetti();render()}}
 
 // ---------- главный экран ----------
@@ -51,6 +63,8 @@ function statPct(k){const t=G.days.filter(d=>d.s.includes(k));const d=t.filter(x
 function gameScreen(){const di=dayIndex(),done=Object.keys(S.done).length,lv=lvlOf(Math.max(1,Math.min(di,28)));const t=todayISO();const m=S.mins[t]||[];
  let h=`<div class="hero"><div><div class="cap" style="color:${G.levels[lv].c}">${di<1?'Старт '+S.start.split('-').reverse().join('.'):di>28?'Игра пройдена':'Уровень '+(lv+1)+' · '+G.levels[lv].t}</div><div class="big">${String(Math.max(0,Math.min(di,28))).padStart(2,'0')}<small>/28</small></div>${S.name?`<div class="who">${esc(S.name)}</div>`:''}</div>
  <div class="keys">${G.password.map((k,i)=>{const got=S.done[[7,14,21,27][i]];return `<div class="kk ${got?'got':''}" style="--c:${G.levels[i].c}" title="${got?k:'Ключ '+(i+1)}"><span>${got?'🔑':'🔒'}</span></div>`}).join('')}</div></div>`;
+ h+=warnBox();
+ if(di>=7&&(!S.lastBackup||(new Date(todayISO())-new Date(S.lastBackup))/864e5>=7))h+=`<div class="warn" style="border-color:var(--sky);background:rgba(92,200,255,.12)"><b>Сохрани копию записей</b>Раз в неделю нажимай «Сохранить копию» во вкладке «Копилка». Это 5 секунд, и твои записи точно не пропадут.</div>`;
  if(di>=2&&di<=28){let st=0;for(let k=di;k>=1;k--){if(S.done[k])st++;else if(k!==di)break}
   const missY=!S.done[di-1],missTwo=missY&&di>=3&&!S.done[di-2];
   h+=missY?`<div class="warn ${missTwo?'hard':''}"><b>${missTwo?'Два дня пропущено. Сегодня возвращаемся.':'Вчерашний день остался открытым.'}</b>Догонять не нужно. Просто закрой сегодняшний день, хотя бы по минимуму — это 2 минуты. Главное — не пропускать два дня подряд.</div>`:`<div class="streak">🔥 Ты в игре <b>${st}</b> ${st%10==1&&st!==11?'день':st%10>=2&&st%10<=4&&(st<12||st>14)?'дня':'дней'} подряд</div>`}
@@ -172,13 +186,23 @@ function goalsScreen(){let h=`<div class="cap" style="color:var(--sun)">По о�
 function mapBlock(){const fr=G.spheres.map((s,i)=>S.frames[i]&&S.frames[i].img?{s,img:S.frames[i].img}:null).filter(Boolean);
  if(!fr.length)return '';return `<div class="card"><div class="k" style="color:var(--pink)">Моя карта</div><div class="map">${fr.map(f=>`<figure><img src="${f.img}" alt="${esc(f.s)}"><figcaption>${esc(f.s)}</figcaption></figure>`).join('')}</div></div>`}
 
+// ---------- копия данных ----------
+function backupBlock(){return `<div class="card"><div class="k" style="color:var(--sky)">Копия моих записей</div>
+ <p class="muted">Записи хранятся только в этом телефоне и в этом браузере. Сохраняй копию раз в неделю — тогда при смене телефона или браузера ничего не пропадёт.</p>
+ <div class="row" style="margin-top:10px"><button class="btn" id="bkSave">Сохранить копию</button><label class="btn ghost up" style="margin-top:0">Восстановить<input type="file" accept=".json,application/json,text/plain" id="bkLoad" hidden></label></div>
+ <p class="muted" style="margin-top:8px">Последняя копия: ${S.lastBackup?S.lastBackup.split('-').reverse().join('.'):'ещё не делала'}</p></div>`}
+function bindBackup(){const sv=$('#bkSave'),ld=$('#bkLoad');if(!sv)return;
+ sv.onclick=()=>{S.lastBackup=todayISO();save();const blob=new Blob([JSON.stringify(S)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='igra-28-kopiya-'+todayISO()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},1500);toast('Копия сохранена в «Файлы» / «Загрузки»');setTimeout(render,800)};
+ ld.onchange=()=>{const f=ld.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!d.start)throw 0;S=Object.assign(S,d);save();confetti();toast('Записи восстановлены');setTimeout(render,900)}catch(e){toast('Это не файл копии игры')}};r.readAsText(f)}}
 // ---------- копилка ----------
 function bankScreen(){let h=`<div class="cap" style="color:var(--mint)">Всё хорошее, что появилось</div><h1 style="margin:6px 0 4px">Копилка</h1>
  <p class="muted">Записывай всё хорошее, что появилось в жизни: деньги, подарки, сделанные дела, новых людей. Три хорошие вещи из каждого вечера попадают сюда сами.</p>
  <div class="lbl">Валюта</div>${curPick()}<div class="row" style="margin:14px 0"><input type="text" id="nb" placeholder="Что хорошего появилось?"><button class="btn" id="ab" style="width:auto;padding:12px 18px" aria-label="Добавить">+</button></div>`;
  h+=S.bank.length?S.bank.map(b=>`<div class="item"><em>день ${b.d||'—'}</em><div>${esc(b.t)}</div></div>`).join(''):'<p class="muted">Пока пусто. Первая запись появится уже сегодня вечером.</p>';
+ h+=backupBlock();
  app.innerHTML=h;
  bindCur();
+ bindBackup();
  $('#ab').onclick=()=>{const v=$('#nb').value.trim();if(!v)return;S.bank.unshift({d:Math.max(1,Math.min(dayIndex(),28)),t:v});save();confetti();render()}}
 
 function render(){if(!S.start)return startScreen();$('#nav').classList.remove('hide');
